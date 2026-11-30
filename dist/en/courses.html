@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+  <title>IT & Agile Courses and Certifications | BrainTech Consulting</title>
+  <meta name="description"
+    content="Training and certification programs in Scrum, SAFe, Kanban, DevOps, Cloud Architecture, TDD and Artificial Intelligence for developers and IT leaders.">
+  <meta name="keywords"
+    content="IT courses, Scrum Master certification, SAFe course, Kanban training, DevOps Kubernetes, TDD course, AI for developers, BrainTech Consulting Chile">
+  <meta name="author" content="BrainTech Consulting">
+  <meta name="copyright" content="BrainTech Consulting">
+
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://braintech.lat/en/courses.html">
+  <link rel="alternate" hreflang="es" href="https://braintech.lat/cursos.html">
+  <link rel="alternate" hreflang="en" href="https://braintech.lat/en/courses.html">
+  <link rel="alternate" hreflang="x-default" href="https://braintech.lat/cursos.html">
+
+  <meta name="theme-color" content="#09070f">
+  <meta name="color-scheme" content="dark light">
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('bt_theme') || 'dark';
+      if (saved === 'light') {
+        document.documentElement.classList.add('theme-light');
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('theme-light');
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Ubuntu+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e65c00'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Ubuntu', 'sans-serif'],
+            mono: ['Ubuntu Mono', 'monospace']
+          },
+          colors: {
+            brand: {
+              orange: '#ff6b35',
+              pink: '#d81159',
+              purple: '#8f2d56',
+              cyan: '#00b4d8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: #09070f;
+    }
+
+    body {
+      background: #09070f;
+      font-family: 'Ubuntu', sans-serif;
+    }
+
+    .app-root {
+      min-height: 100vh;
+      background: #09070f;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    i[data-lucide] {
+      display: inline-block;
+      width: inherit;
+      height: inherit;
+    }
+
+    i[data-lucide] svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-12px)
+      }
+    }
+
+    @keyframes pulse-glow {
+
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.08)
+      }
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(40px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes whatsapp-pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+      }
+
+      70% {
+        box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+
+    .anim-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      animation: pulse-glow 4s ease-in-out infinite;
+    }
+
+    .anim-pulse-delay {
+      animation: pulse-glow 4s ease-in-out 2s infinite;
+    }
+
+    .anim-slide-up {
+      animation: slide-up 0.8s ease-out forwards;
+    }
+
+    .gradient-bg {
+      background: linear-gradient(135deg, #09070f 0%, #110d1a 100%);
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      background: rgba(9, 7, 15, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      color: #cbd5e1;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .nav-link:hover {
+      color: white;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b35, #d81159, #00b4d8);
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .btn-contacto {
+      background: linear-gradient(135deg, #ff6b35, #d81159, #00b4d8);
+      padding: 8px 22px;
+      border-radius: 9999px;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(218, 17, 89, 0.2);
+    }
+
+    .btn-contacto:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0, 180, 216, 0.3);
+    }
+
+    #mobile-menu {
+      background: rgba(9, 7, 15, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .course-card {
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 180, 216, 0.4);
+      box-shadow: 0 20px 35px -10px rgba(0, 180, 216, 0.15);
+    }
+
+    /* Animación suave de aparición para cursos (Cargar más) */
+    @keyframes courseCardFadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .course-card.animate-fade-in {
+      animation: courseCardFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
+    }
+
+    #load-more-btn,
+    #show-less-btn {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #load-more-btn:hover {
+      box-shadow: 0 10px 25px -5px rgba(0, 180, 216, 0.25), 0 0 15px rgba(0, 180, 216, 0.15);
+    }
+
+    #show-less-btn:hover {
+      box-shadow: 0 10px 25px -5px rgba(255, 107, 53, 0.25), 0 0 15px rgba(255, 107, 53, 0.15);
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: all 0.7s ease-out;
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== CONTENEDOR DE ACCIONES FLOTANTES (CAMPUS & WHATSAPP) ===== */
+    .floating-container {
+      position: fixed;
+      bottom: 26px;
+      right: 26px;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .floating-container>* {
+      pointer-events: auto;
+    }
+
+    /* Botón Flotante Campus con Burbuja de Texto */
+    .float-campus {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4));
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .float-campus:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: drop-shadow(0 8px 24px rgba(0, 180, 216, 0.45));
+    }
+
+    /* Burbuja de Texto "Ingreso a Campus" */
+    .campus-bubble {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: rgba(15, 12, 28, 0.94);
+      border: 1.5px solid rgba(0, 180, 216, 0.55);
+      border-radius: 9999px;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4), 0 0 14px rgba(0, 180, 216, 0.25);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.3s ease;
+    }
+
+    /* Triangulito indicador de burbuja apuntando al botón circular */
+    .campus-bubble::after {
+      content: '';
+      position: absolute;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 6px solid rgba(0, 180, 216, 0.7);
+      transition: border-left-color 0.3s ease;
+    }
+
+    .float-campus:hover .campus-bubble {
+      border-color: #00b4d8;
+      box-shadow: 0 6px 22px rgba(0, 180, 216, 0.5);
+      color: #38bdf8;
+    }
+
+    .float-campus:hover .campus-bubble::after {
+      border-left-color: #00b4d8;
+    }
+
+    /* Punto pulsante dentro de la burbuja */
+    .campus-bubble-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #00b4d8;
+      box-shadow: 0 0 8px #00b4d8;
+      animation: campus-dot-pulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes campus-dot-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.55;
+      }
+    }
+
+    /* Círculo del botón Campus */
+    .campus-btn-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7928ca 0%, #00b4d8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(121, 40, 202, 0.45), 0 0 16px rgba(0, 180, 216, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .float-campus:hover .campus-btn-circle {
+      transform: scale(1.08) rotate(4deg);
+      border-color: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 8px 26px rgba(121, 40, 202, 0.6), 0 0 22px rgba(0, 180, 216, 0.45);
+    }
+
+    /* Botón Flotante WhatsApp */
+    .float-whatsapp {
+      position: static;
+      background-color: #25D366;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: all 0.3s ease;
+      animation: whatsapp-pulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .float-whatsapp:hover {
+      transform: scale(1.1);
+      background-color: #20b859;
+      animation: none;
+    }
+
+    @media (max-width: 640px) {
+      .floating-container {
+        bottom: 18px;
+        right: 18px;
+        gap: 10px;
+      }
+
+      .campus-bubble {
+        padding: 5px 11px;
+        font-size: 11px;
+        gap: 6px;
+      }
+
+      .campus-btn-circle {
+        width: 46px;
+        height: 46px;
+      }
+
+      .float-whatsapp {
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #00b4d8;
+      box-shadow: 0 0 0 2px rgba(0, 180, 216, 0.15);
+      outline: none;
+    }
+
+    /* Estilos FAQ Cursos */
+    .faq-answer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.3s ease-out;
+      margin-top: 0;
+    }
+
+    .faq-answer.open {
+      max-height: 250px;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+
+    .faq-chevron.rotated {
+      transform: rotate(180deg);
+    }
+
+    .faq-question {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Botón de tema claro / oscuro */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: #00b4d8;
+      transform: scale(1.06);
+    }
+
+    /* Reglas para alternar íconos Sol / Luna */
+    html.theme-light .theme-icon-sun {
+      display: inline-block !important;
+    }
+
+    html.theme-light .theme-icon-moon {
+      display: none !important;
+    }
+
+    html:not(.theme-light) .theme-icon-sun {
+      display: none !important;
+    }
+
+    html:not(.theme-light) .theme-icon-moon {
+      display: inline-block !important;
+    }
+
+    /* Transición suave entre temas */
+    body,
+    .app-root,
+    .navbar,
+    .course-card,
+    .faq-item,
+    footer,
+    #mobile-menu,
+    #course-modal-content {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* ============================================================
+       MODO CLARO (THEME-LIGHT) STYLES
+       ============================================================ */
+    html.theme-light {
+      background: #f8fafc;
+      color-scheme: light;
+    }
+
+    html.theme-light body {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    html.theme-light .app-root {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    html.theme-light .gradient-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    }
+
+    html.theme-light .navbar {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
+    }
+
+    html.theme-light .nav-link {
+      color: #475569;
+    }
+
+    html.theme-light .nav-link:hover {
+      color: #0f172a;
+    }
+
+    html.theme-light #mobile-menu {
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    html.theme-light #mobile-menu a {
+      color: #334155;
+    }
+
+    html.theme-light #mobile-menu a:hover {
+      color: #00b4d8;
+    }
+
+    html.theme-light #mobile-menu-btn {
+      color: #0f172a;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    /* Textos y títulos */
+    html.theme-light h1 .text-white,
+    html.theme-light h2,
+    html.theme-light h3,
+    html.theme-light .text-white:not(.btn-contacto):not(.float-whatsapp *):not(.float-campus *):not(button.text-white):not([class*="bg-gradient"] *):not(.badge-white-text) {
+      color: #0f172a;
+    }
+
+    html.theme-light .campus-bubble {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(0, 180, 216, 0.6);
+      color: #0f172a;
+      box-shadow: 0 4px 16px rgba(0, 180, 216, 0.2);
+    }
+
+    html.theme-light .campus-bubble::after {
+      border-left-color: rgba(0, 180, 216, 0.6);
+    }
+
+    html.theme-light .float-campus:hover .campus-bubble {
+      color: #0284c7;
+      border-color: #0284c7;
+    }
+
+    html.theme-light .float-campus:hover .campus-bubble::after {
+      border-left-color: #0284c7;
+    }
+
+    html.theme-light h1 .drop-shadow-lg {
+      color: #0f172a;
+      text-shadow: none;
+    }
+
+    html.theme-light p.text-gray-300,
+    html.theme-light p.text-gray-400,
+    html.theme-light .text-gray-300:not(.btn-contacto *),
+    html.theme-light .text-gray-400 {
+      color: #475569;
+    }
+
+    html.theme-light .text-gray-200 {
+      color: #334155;
+    }
+
+    html.theme-light .text-gray-500 {
+      color: #64748b;
+    }
+
+    /* Secciones y tarjetas en modo claro */
+    html.theme-light section.bg-black\/10,
+    html.theme-light .bg-black\/10 {
+      background-color: rgba(241, 245, 249, 0.6) !important;
+    }
+
+    html.theme-light .course-card {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    }
+
+    html.theme-light .course-card:hover {
+      background: #ffffff !important;
+      border-color: rgba(0, 180, 216, 0.5) !important;
+      box-shadow: 0 20px 35px -10px rgba(0, 180, 216, 0.15);
+    }
+
+    html.theme-light #load-more-btn,
+    html.theme-light #show-less-btn {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: rgba(0, 0, 0, 0.12) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    html.theme-light #load-more-btn:hover {
+      background: #f8fafc !important;
+      border-color: #00b4d8 !important;
+      box-shadow: 0 8px 22px rgba(0, 180, 216, 0.2) !important;
+      color: #0284c7 !important;
+    }
+
+    html.theme-light #show-less-btn:hover {
+      background: #f8fafc !important;
+      border-color: #ff6b35 !important;
+      box-shadow: 0 8px 22px rgba(255, 107, 53, 0.2) !important;
+      color: #ea580c !important;
+    }
+
+    html.theme-light #load-more-info {
+      color: #64748b !important;
+    }
+
+    html.theme-light .stat-card {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+
+    html.theme-light .faq-item {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    html.theme-light .faq-question {
+      color: #0f172a !important;
+    }
+
+    html.theme-light .faq-question:hover {
+      color: #00b4d8 !important;
+    }
+
+    html.theme-light .faq-answer div {
+      color: #475569 !important;
+    }
+
+    /* Modal en modo claro */
+    html.theme-light #course-modal-content {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+      color: #0f172a !important;
+    }
+
+    html.theme-light #course-modal-content .text-white {
+      color: #0f172a !important;
+    }
+
+    html.theme-light #course-modal-content .bg-white\/5 {
+      background: #f8fafc !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    /* Formularios en modo claro */
+    html.theme-light .course-form input,
+    html.theme-light .course-form textarea,
+    html.theme-light .course-form select,
+    html.theme-light #course-search {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    html.theme-light .course-form input::placeholder,
+    html.theme-light .course-form textarea::placeholder,
+    html.theme-light #course-search::placeholder {
+      color: #94a3b8 !important;
+    }
+
+    html.theme-light .course-form label {
+      color: #475569 !important;
+    }
+
+    /* Footer en modo claro */
+    html.theme-light footer {
+      background: #f1f5f9 !important;
+      border-top-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    html.theme-light footer .text-gray-500 {
+      color: #64748b !important;
+    }
+
+    html.theme-light footer strong.text-gray-300 {
+      color: #1e293b !important;
+    }
+
+    html.theme-light footer .bg-white\/5 {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    html.theme-light footer .text-gray-400 {
+      color: #64748b !important;
+    }
+
+    html.theme-light footer .text-gray-400:hover {
+      color: #00b4d8 !important;
+    }
+
+    /* Controles de tema en modo claro */
+    html.theme-light .theme-toggle-btn {
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: rgba(0, 0, 0, 0.04);
+      color: #0f172a;
+    }
+
+    html.theme-light .theme-toggle-btn:hover {
+      border-color: #ff6b35;
+      background: rgba(0, 0, 0, 0.07);
+    }
+
+    html.theme-light .theme-mobile-divider {
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+
+    html.theme-light .theme-mobile-label {
+      color: #64748b !important;
+    }
+
+    html.theme-light #theme-toggle-mobile-btn {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+      color: #0f172a !important;
+    }
+  
+    /* ============================================================
+       MENÚ PRINCIPAL · ISLA FLOTANTE CON MEGA MENÚ
+       ============================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 9999;
+      padding: 12px 16px 0;
+      background: none;
+      border: 0;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      transform: none;
+      will-change: auto;
+      pointer-events: none;
+    }
+    .nav-shell {
+      pointer-events: auto;
+      position: relative;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 6px 8px 6px 18px;
+      border-radius: 22px;
+      background: rgba(14, 11, 22, 0.62);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 40px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: padding 0.4s cubic-bezier(0.19,1,0.22,1), background 0.4s ease, box-shadow 0.4s ease, max-width 0.5s cubic-bezier(0.19,1,0.22,1);
+    }
+    /* Borde degradado muy sutil */
+    .nav-shell::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(120deg, rgba(255,107,53,0.45), rgba(216,17,89,0.15) 35%, rgba(0,180,216,0.4));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .navbar.is-scrolled .nav-shell {
+      max-width: 1060px;
+      padding-top: 3px;
+      padding-bottom: 3px;
+      background: rgba(10, 8, 16, 0.82);
+      box-shadow: 0 18px 50px -20px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    .nav-brand { display: flex; align-items: center; flex: none; }
+    .nav-logo { height: 48px; width: auto; object-fit: contain; transition: height 0.4s cubic-bezier(0.19,1,0.22,1), transform 0.3s ease; }
+    .nav-brand:hover .nav-logo { transform: scale(1.05); }
+    .navbar.is-scrolled .nav-logo { height: 40px; }
+
+    .nav-links {
+      position: relative;
+      display: none;
+      align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .nav-indicator {
+      position: absolute;
+      top: 4px; bottom: 4px; left: 0;
+      width: 0;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.19,1,0.22,1), width 0.45s cubic-bezier(0.19,1,0.22,1), opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .nav-links .nav-link {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #b9b6c6;
+    }
+    .nav-links .nav-link::after { display: none; }
+    .nav-links .nav-link:hover, .nav-links .nav-link[aria-current="page"] { color: #fff; }
+    .nav-links .nav-link[aria-current="page"]::before {
+      content: '';
+      position: absolute;
+      left: 50%; bottom: 3px;
+      width: 4px; height: 4px;
+      margin-left: -2px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff6b35, #d81159);
+    }
+    .nav-link-cursos svg { color: #ff6b35; }
+    .nav-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      background: linear-gradient(135deg, #ff6b35, #d81159);
+      box-shadow: 0 0 14px rgba(255, 107, 53, 0.45);
+    }
+    .nav-caret { width: 14px; height: 14px; transition: transform 0.3s ease; opacity: 0.7; }
+    .has-mega:hover .nav-caret, .has-mega:focus-within .nav-caret { transform: rotate(180deg); }
+
+    /* Mega menú de servicios */
+    .nav-item { position: relative; }
+    .mega {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      width: 600px;
+      padding-top: 14px;
+      transform: translate(-50%, 8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.19,1,0.22,1), visibility 0.25s;
+    }
+    .has-mega:hover .mega, .has-mega:focus-within .mega { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+    .mega-grid, .mega-cta {
+      background: rgba(14, 11, 22, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mega-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 8px;
+      border-radius: 18px 18px 6px 6px;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+    }
+    .mega-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .mega-item:hover, .mega-item:focus-visible { background: rgba(255, 255, 255, 0.06); }
+    .mega-item:hover .mega-ico { transform: scale(1.08) rotate(-4deg); }
+    .mega-ico {
+      flex: none;
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 11px;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .mega-item strong { display: block; color: #fff; font-size: 14.5px; font-weight: 700; }
+    .mega-item small { display: block; margin-top: 2px; color: #9d9aab; font-size: 13px; line-height: 1.45; }
+    .mega-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 4px;
+      padding: 14px 20px;
+      border-radius: 6px 6px 18px 18px;
+      transition: border-color 0.3s ease;
+    }
+    .mega-cta:hover { border-color: rgba(0, 180, 216, 0.5); }
+    .mega-cta-kicker { color: #9d9aab; font-size: 13px; }
+    .mega-cta strong { display: inline-flex; align-items: center; gap: 6px; color: #00b4d8; font-size: 14px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+    .nav-actions .btn-contacto {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font-size: 14.5px;
+    }
+    .nav-actions .btn-contacto:hover { transform: translateY(-1px); }
+    .nav-desktop-only { display: none !important; }
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .nav-desktop-only { display: inline-flex !important; }
+      .nav-mobile-only { display: none !important; }
+    }
+
+    /* Botón hamburguesa que se transforma en X */
+    .nav-burger {
+      position: relative;
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .nav-burger span {
+      position: absolute;
+      left: 13px; right: 13px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      color: #fff;
+      transition: transform 0.4s cubic-bezier(0.19,1,0.22,1), top 0.4s cubic-bezier(0.19,1,0.22,1);
+    }
+    .nav-burger span:first-child { top: 17px; }
+    .nav-burger span:last-child { top: 25px; }
+    .nav-burger[aria-expanded="true"] span:first-child { top: 21px; transform: rotate(45deg); }
+    .nav-burger[aria-expanded="true"] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+    /* Menú móvil a pantalla completa */
+    #mobile-menu.mobile-sheet {
+      pointer-events: auto;
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow-y: auto;
+      padding: 100px 24px 32px;
+      background:
+        radial-gradient(600px circle at 100% 0%, rgba(216, 17, 89, 0.18), transparent 60%),
+        radial-gradient(500px circle at 0% 100%, rgba(0, 180, 216, 0.14), transparent 60%),
+        rgba(9, 7, 15, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      animation: sheet-in 0.45s cubic-bezier(0.19,1,0.22,1);
+    }
+    .mobile-sheet.hidden { display: none; }
+    @keyframes sheet-in { from { opacity: 0; } to { opacity: 1; } }
+    .sheet-inner { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; }
+    .sheet-inner > * { animation: sheet-item 0.6s cubic-bezier(0.19,1,0.22,1) both; animation-delay: calc(var(--i, 0) * 50ms + 60ms); }
+    @keyframes sheet-item { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .sheet-link {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .sheet-link[aria-current="page"] { color: #00b4d8; }
+    .sheet-link .nav-badge { align-self: center; }
+    .sheet-num { font-family: 'Ubuntu Mono', monospace; font-size: 13px; font-weight: 400; color: #ff6b35; }
+    .sheet-subs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 0 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .sheet-sub {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #c9c6d3;
+      font-size: 14px;
+    }
+    .sheet-sub svg { color: #00b4d8; flex: none; }
+    .sheet-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff6b35, #d81159, #00b4d8);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px -12px rgba(216, 17, 89, 0.7);
+    }
+    .sheet-foot { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .sheet-contact { display: inline-flex; align-items: center; gap: 10px; color: #9d9aab; font-size: 14px; }
+    html.menu-open { overflow: hidden; }
+
+    /* Modo claro */
+    html.theme-light .nav-shell {
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow: 0 12px 40px -20px rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    html.theme-light .navbar.is-scrolled .nav-shell { background: rgba(255, 255, 255, 0.92); }
+    html.theme-light .nav-links { background: rgba(15, 23, 42, 0.03); border-color: rgba(15, 23, 42, 0.06); }
+    html.theme-light .nav-indicator { background: #fff; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.1); }
+    html.theme-light .nav-links .nav-link { color: #475569; }
+    html.theme-light .nav-links .nav-link:hover, html.theme-light .nav-links .nav-link[aria-current="page"] { color: #0f172a; }
+    html.theme-light .mega-grid, html.theme-light .mega-cta { background: rgba(255, 255, 255, 0.98); border-color: rgba(15, 23, 42, 0.08); }
+    html.theme-light .mega-grid { box-shadow: 0 30px 60px -24px rgba(15, 23, 42, 0.35); }
+    html.theme-light .mega-item:hover { background: rgba(15, 23, 42, 0.04); }
+    html.theme-light .mega-item strong { color: #0f172a; }
+    html.theme-light .mega-item small, html.theme-light .mega-cta-kicker { color: #64748b; }
+    html.theme-light .nav-burger { background: rgba(15, 23, 42, 0.06); }
+    html.theme-light .nav-burger span { color: #0f172a; }
+    html.theme-light #mobile-menu.mobile-sheet {
+      background:
+        radial-gradient(600px circle at 100% 0%, rgba(216, 17, 89, 0.08), transparent 60%),
+        radial-gradient(500px circle at 0% 100%, rgba(0, 180, 216, 0.08), transparent 60%),
+        rgba(248, 250, 252, 0.98);
+    }
+    html.theme-light .sheet-link { color: #0f172a; border-color: rgba(15, 23, 42, 0.08); }
+    html.theme-light .sheet-subs { border-color: rgba(15, 23, 42, 0.08); }
+    html.theme-light .sheet-sub { background: #fff; color: #334155; box-shadow: 0 1px 3px rgba(15,23,42,0.06); }
+    html.theme-light .sheet-contact { color: #475569; }
+    html.theme-light #mobile-menu a.sheet-cta { color: #fff; }
+    html.theme-light #mobile-menu a.sheet-link { color: #0f172a; }
+    html.theme-light #mobile-menu a.sheet-link[aria-current="page"] { color: #00b4d8; }
+    html.theme-light .navbar { background: none; border: 0; box-shadow: none; }
+    section[id], header[id] { scroll-margin-top: 90px; }
+    .has-mega.is-closing .mega { opacity: 0 !important; visibility: hidden !important; }
+
+    /* ===== SELECTOR DE IDIOMA ===== */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: #d1d5db;
+      font-family: 'Ubuntu Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transition: all 0.25s ease;
+    }
+    .lang-switch:hover { border-color: #00b4d8; color: #fff; transform: scale(1.04); }
+    .lang-switch svg { width: 15px; height: 15px; color: #00b4d8; }
+    html.theme-light .lang-switch { border-color: rgba(0, 0, 0, 0.12); background: rgba(0, 0, 0, 0.04); color: #0f172a; }
+    html.theme-light .lang-switch:hover { border-color: #ff6b35; background: rgba(0, 0, 0, 0.07); }
+</style>
+</head>
+
+<body>
+  <div class="app-root gradient-bg font-display text-gray-100">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar" aria-label="Main navigation">
+      <div class="nav-shell">
+        <a href="/en/" class="nav-brand" aria-label="BrainTech Consulting - Home">
+          <img src="/logo-bt-transparente.png" alt="BrainTech logo" class="nav-logo">
+        </a>
+
+        <div class="nav-links" id="nav-links">
+          <span class="nav-indicator" aria-hidden="true"></span>
+          <div class="nav-item has-mega">
+            <a href="/en/services" class="nav-link" aria-haspopup="true" aria-expanded="false">Services <i data-lucide="chevron-down" class="nav-caret"></i></a>
+            <div class="mega" role="group" aria-label="Services">
+              <div class="mega-grid">
+              <a href="/en/services#consultoria" class="mega-item">
+                <span class="mega-ico bg-gradient-to-br from-brand-orange to-brand-pink"><i data-lucide="compass" class="w-5 h-5 text-white"></i></span>
+                <span><strong>Agile Consulting</strong><small>Assessment and transformation with Scrum, SAFe and Kanban.</small></span>
+              </a>
+              <a href="/en/services#capacitacion" class="mega-item">
+                <span class="mega-ico bg-gradient-to-br from-brand-pink to-brand-purple"><i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i></span>
+                <span><strong>Agile Training</strong><small>Tailored workshops, bootcamps and certifications.</small></span>
+              </a>
+              <a href="/en/services#desarrollo" class="mega-item">
+                <span class="mega-ico bg-gradient-to-br from-brand-purple to-brand-cyan"><i data-lucide="code-2" class="w-5 h-5 text-white"></i></span>
+                <span><strong>Agile Development</strong><small>Software with iterative delivery, TDD and CI/CD.</small></span>
+              </a>
+              <a href="/en/services#reclutamiento" class="mega-item">
+                <span class="mega-ico bg-gradient-to-br from-brand-cyan to-brand-orange"><i data-lucide="user-plus" class="w-5 h-5 text-white"></i></span>
+                <span><strong>IT Recruitment</strong><small>Senior talent: staff augmentation and headhunting.</small></span>
+              </a>
+              </div>
+              <a href="/en/contact" class="mega-cta">
+                <span class="mega-cta-kicker">Not sure where to start?</span>
+                <strong>Book a conversation <i data-lucide="arrow-right" class="w-4 h-4"></i></strong>
+              </a>
+            </div>
+          </div>
+          <a href="/en/courses.html" class="nav-link nav-link-cursos" aria-current="page"><i data-lucide="graduation-cap" class="w-4 h-4"></i>Courses <span class="nav-badge">New</span></a>
+          <a href="/en/about" class="nav-link">About us</a>
+          <a href="/en/faq" class="nav-link">FAQ</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="/cursos.html" class="lang-switch" hreflang="es" lang="es" aria-label="Ver esta página en español" title="Español"><i data-lucide="globe"></i>ES</a>
+          <button id="theme-toggle-btn" type="button" class="theme-toggle-btn nav-desktop-only text-gray-300 hover:text-white" aria-label="Switch to light mode" title="Toggle theme (Light / Dark)">
+            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon text-brand-cyan"></i>
+          </button>
+          <a href="/en/contact?servicio=cursos" class="btn-contacto nav-desktop-only">Get a quote <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a>
+          <button id="theme-toggle-mobile-header-btn" type="button" onclick="toggleSiteTheme()" class="theme-toggle-btn nav-mobile-only text-gray-300 hover:text-white" aria-label="Switch to light mode" title="Toggle theme">
+            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon text-brand-cyan"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" class="nav-burger nav-mobile-only" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="mobile-sheet hidden">
+        <div class="sheet-inner">
+          <a href="/en/services" class="sheet-link" style="--i:0"><span class="sheet-num">01</span>Services</a>
+          <div class="sheet-subs" style="--i:1">
+            <a href="/en/services#consultoria" class="sheet-sub"><i data-lucide="compass" class="w-4 h-4"></i>Agile Consulting</a>
+            <a href="/en/services#capacitacion" class="sheet-sub"><i data-lucide="graduation-cap" class="w-4 h-4"></i>Agile Training</a>
+            <a href="/en/services#desarrollo" class="sheet-sub"><i data-lucide="code-2" class="w-4 h-4"></i>Agile Development</a>
+            <a href="/en/services#reclutamiento" class="sheet-sub"><i data-lucide="user-plus" class="w-4 h-4"></i>IT Recruitment</a>
+          </div>
+          <a href="/en/courses.html" class="sheet-link" style="--i:2"><span class="sheet-num">02</span>Courses <span class="nav-badge">New</span></a>
+          <a href="/en/about" class="sheet-link" style="--i:3"><span class="sheet-num">03</span>About us</a>
+          <a href="/en/faq" class="sheet-link" style="--i:4"><span class="sheet-num">04</span>FAQ</a>
+          <a href="/en/contact?servicio=cursos" class="sheet-cta" style="--i:5">Get a quote <i data-lucide="arrow-up-right" class="w-5 h-5"></i></a>
+          <div class="sheet-foot" style="--i:6">
+            <a href="mailto:contacto@braintech.lat" class="sheet-contact"><i data-lucide="mail" class="w-4 h-4"></i>contacto@braintech.lat</a>
+            <a href="https://wa.me/56939042370" target="_blank" rel="noopener" class="sheet-contact"><i data-lucide="message-circle" class="w-4 h-4"></i>WhatsApp</a>
+            <div class="flex items-center justify-between theme-mobile-divider pt-4 mt-2 border-t border-white/10">
+              <span class="text-xs text-gray-400 theme-mobile-label">Site theme:</span>
+              <button id="theme-toggle-mobile-btn" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-white/5 text-gray-200 transition cursor-pointer">
+                <i data-lucide="sun" class="w-3.5 h-3.5 theme-icon-sun hidden text-amber-400"></i>
+                <i data-lucide="moon" class="w-3.5 h-3.5 theme-icon-moon text-brand-cyan"></i>
+                <span class="theme-mobile-text">Light mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ===== HERO SECTION CURSOS ===== -->
+    <header class="relative pt-36 pb-20 px-6 overflow-hidden">
+      <div
+        class="absolute top-1/4 left-1/4 w-80 h-80 rounded-full bg-brand-orange/15 blur-[120px] pointer-events-none anim-pulse"
+        aria-hidden="true"></div>
+      <div
+        class="absolute bottom-1/4 right-1/4 w-96 h-96 rounded-full bg-brand-cyan/15 blur-[140px] pointer-events-none anim-pulse-delay"
+        aria-hidden="true"></div>
+
+      <div class="relative z-10 max-w-6xl mx-auto text-center">
+        <div
+          class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-brand-orange/30 bg-brand-orange/10 text-xs font-mono text-brand-orange mb-6 backdrop-blur-sm anim-slide-up">
+          <i data-lucide="award" class="w-4 h-4 text-brand-orange"></i>
+          <span>BrainTech Academy • Official & In-Company Certifications</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black leading-tight tracking-tight mb-6 anim-slide-up">
+          <span
+            class="bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan bg-clip-text text-transparent">Courses & Certifications</span><br>
+          <span class="text-white drop-shadow-lg">for IT Leaders and Teams</span>
+        </h1>
+
+        <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto mb-6 leading-relaxed anim-slide-up">
+          High-performance, hands-on training in <strong>Agility, SAFe®, DevOps, Cloud Architecture and applied Artificial Intelligence</strong>. Designed by practicing consultants to accelerate your company's transformation.
+        </p>
+
+        <!-- CTA Buttons en Hero -->
+        <div class="flex flex-wrap items-center justify-center gap-3.5 mb-10 anim-slide-up">
+          <a href="#catalogo"
+            class="px-6 py-2.5 rounded-full bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan font-bold text-white text-xs sm:text-sm hover:scale-105 transition shadow-lg inline-flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span>View Course Catalog</span>
+          </a>
+          <a href="https://campus.braintech.lat" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full border border-brand-cyan/40 bg-brand-cyan/10 hover:bg-brand-cyan/20 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-2 backdrop-blur-sm hover:scale-105 shadow-sm"
+            title="Go to the BrainTech Campus student platform">
+            <i data-lucide="log-in" class="w-4 h-4 text-brand-cyan"></i>
+            <span>Enter Virtual Campus</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-gray-400"></i>
+          </a>
+        </div>
+
+        <!-- Métricas Rápidas -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
+          <div class="stat-card bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-brand-orange mb-1">1,200+</div>
+            <div class="text-xs sm:text-sm text-gray-400">Certified professionals</div>
+          </div>
+          <div class="stat-card bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-brand-cyan mb-1">98%</div>
+            <div class="text-xs sm:text-sm text-gray-400">Satisfaction rate</div>
+          </div>
+          <div class="stat-card bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-brand-pink mb-1">45+</div>
+            <div class="text-xs sm:text-sm text-gray-400">Companies trained</div>
+          </div>
+          <div class="stat-card bg-white/5 border border-white/10 rounded-2xl p-4 sm:p-5 backdrop-blur-sm">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-400 mb-1">SENCE</div>
+            <div class="text-xs sm:text-sm text-gray-400">Chile training tax credit</div>
+          </div>
+        </div>
+
+        <!-- Buscador y Filtros -->
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="relative">
+            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+            <input type="text" id="course-search"
+              placeholder="Search by topic or technology: Scrum, SAFe, Cloud, TDD, AI..."
+              class="w-full bg-white/5 border border-white/10 rounded-2xl pl-12 pr-5 py-4 text-white placeholder-gray-400 text-sm sm:text-base transition">
+          </div>
+
+          <!-- Filtros de categoría -->
+          <div class="flex flex-wrap gap-2 justify-center" id="category-filters">
+            <button type="button"
+              class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-gradient-to-r from-brand-orange to-brand-pink text-white shadow-md"
+              data-category="all"> All Courses
+            </button>
+            <button type="button"
+              class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40"
+              data-category="agilidad"> Agility & Scrum
+            </button>
+            <button type="button"
+              class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40"
+              data-category="devops">
+              DevOps & Cloud
+            </button>
+            <button type="button"
+              class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40"
+              data-category="software"> Software Engineering
+            </button>
+            <button type="button"
+              class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40"
+              data-category="producto"> Product & Leadership
+            </button>
+            <button type="button"
+              class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:border-brand-cyan/40"
+              data-category="ia"> AI for IT Teams
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== CATÁLOGO DE CURSOS ===== -->
+    <section id="catalogo" class="py-16 px-6 relative">
+      <div class="max-w-7xl mx-auto">
+
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase">// Current Catalog</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold mt-1">Explore our <span class="text-brand-orange">specializations</span></h2>
+          </div>
+          <div id="course-count"
+            class="text-sm font-mono text-gray-400 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+            Showing 3 of 10 courses
+          </div>
+        </div>
+
+        <!-- Grid de Cursos -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="courses-container">
+
+          <!-- Curso 1 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="agilidad" data-title="Scrum Master Certified & Agile Coach"
+            data-keywords="scrum master agile coach certificacion facilitacion kanban retrospectivas sprints">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-orange/15 text-brand-orange font-semibold border border-brand-orange/30">Agility & Scrum</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 24 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Scrum Master Certified & Agile Coaching</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Master agile facilitation, unblocking teams and removing organizational impediments. Build autonomous teams that deliver high value continuously.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Scrum 2020 Framework & Sprint Dynamics</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Flow metrics: Velocity, Burndown and CFD</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>International Certification Exam Prep</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(1)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20Scrum%20Master%20Certified%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-orange hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 2 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="agilidad" data-title="SAFe 6.0 Leading SAFe SAFe Agilist"
+            data-keywords="safe scaled agile pi planning release trains art lean portfolio agilist">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-pink/15 text-brand-pink font-semibold border border-brand-pink/30">Agility & Scrum</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 16 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">SAFe® 6.0: Leading SAFe (SAFe Agilist)</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Scale Lean-Agile principles across the enterprise. Learn to coordinate Agile Release Trains (ARTs) and lead large, synchronized PI Planning events.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Business Agility and Lean Enterprise Fundamentals</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>PI Planning Facilitation and Release on Demand</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Includes Scaled Agile membership and official exam</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(2)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20Leading%20SAFe%206.0"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-pink hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 3 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="producto" data-title="Product Owner & Agile Product Management"
+            data-keywords="product owner po product manager backlog user stories okr valor cliente">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan font-semibold border border-brand-cyan/30">Product Management</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 20 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Product Owner & Agile Product Management</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Connect corporate strategy with technology delivery. Design User Story Maps, refine high-impact backlogs and validate hypotheses with metrics and OKRs.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Product Discovery & Hypothesis Validation</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Prioritization with WSJF, MoSCoW and RICE</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Alignment with OKRs and Value Stream Management</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(3)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20Product%20Owner%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-cyan hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 4 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="agilidad" data-title="Kanban System Design KSD KMP I"
+            data-keywords="kanban system design ksd kmp wip cuellos de botella flujo statik">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-orange/15 text-brand-orange font-semibold border border-brand-orange/30">Agility & Scrum</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 16 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Kanban System Design (KSD / KMP I)</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Optimize the flow of value by eliminating bottlenecks and overload. Design professional Kanban boards using the STATIK systems approach.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>WIP (Work in Progress) limits and Little's Law</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Managing classes of service and SLA / SLE</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Step-by-step design with the STATIK method</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(4)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20Kanban%20System%20Design%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-orange hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 5 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="software" data-title="Agile Development TDD Clean Code and Refactoring"
+            data-keywords="tdd test driven development clean code solid refactoring unit test unitarias">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-purple/20 text-brand-pink font-semibold border border-brand-pink/30">Software Engineering</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 32 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">TDD, Clean Code & Refactoring Hands-On</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Dramatically raise the quality and maintainability of your code. Learn Test-Driven Development, SOLID principles and safe techniques for refactoring legacy code.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Red-Green-Refactor cycle and coding katas</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>SOLID principles applied to modern architectures</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Risk-free refactoring of technical debt</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(5)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20TDD%20and%20Clean%20Code%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-purple hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 6 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="software" data-title="Microservices Architecture and Event-Driven"
+            data-keywords="microservicios event driven ddd domain driven design kafka rabbitmq saga cqrs">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-purple/20 text-brand-pink font-semibold border border-brand-pink/30">Software Engineering</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 30 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Microservices & Event-Driven Architecture </h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Design highly distributed, decoupled systems. Apply Domain-Driven Design (DDD), event-driven architectures and Saga patterns for distributed transactions.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Bounded Contexts and Strategic DDD Modeling</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Asynchronous Events with Apache Kafka & Broker Messaging</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Saga, CQRS and Outbox Patterns</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(6)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20Microservices%20Architecture%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-pink hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 7 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="devops" data-title="DevOps Practitioner and CI/CD with Docker and Kubernetes"
+            data-keywords="devops cicd docker kubernetes k8s github actions gitops pipelines conteneodres">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan font-semibold border border-brand-cyan/30">DevOps
+                  & Cloud</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 28 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">DevOps Practitioner & Kubernetes in Production </h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Build automated continuous integration and delivery (CI/CD) pipelines. Package services with Docker and orchestrate them resiliently on Kubernetes clusters.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Optimized multi-layer containerization with Docker</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>CI/CD pipelines with GitHub Actions and automated tests</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Deployments, Services, Ingress and ConfigMaps in Kubernetes</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(7)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20DevOps%20and%20Kubernetes%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-cyan hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 8 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="devops" data-title="Cloud Architecture and FinOps on AWS Azure"
+            data-keywords="cloud aws azure terraform iac finops costos nube arquitectura seguridad">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan font-semibold border border-brand-cyan/30">DevOps
+                  & Cloud</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 32 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Cloud Architecture & FinOps (AWS / Azure)</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Design scalable, secure and cost-effective cloud infrastructure. Master Infrastructure as Code (IaC with Terraform) and cloud cost optimization with FinOps.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Pillars of the Well-Architected Framework</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Declarative infrastructure with Terraform</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>FinOps culture: visibility and cloud spend reduction</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(8)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20Cloud%20Architecture%20and%20FinOps"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-cyan hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 9 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="ia" data-title="Generative AI and Autonomous Agents for IT Developers"
+            data-keywords="ia inteligencia artificial agentes copilot cursor prompt engineering llm developers dev">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-gradient-to-r from-brand-orange/20 to-brand-pink/20 text-brand-orange font-bold border border-brand-orange/40">New • High Demand</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 24 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Generative AI & Autonomous Agents for Developers</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Triple your development productivity. Learn advanced Prompt Engineering techniques for code, how to use Copilot/Cursor and how to build autonomous agents.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Prompt Engineering & Context Windows for development</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Building Autonomous Agents with LLMs & APIs</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Generating unit tests, documentation and code reviews</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(9)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20AI%20for%20Developers%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-brand-orange to-brand-pink text-white hover:scale-105 transition shadow-sm"> Get a quote </a>
+            </div>
+          </article>
+
+          <!-- Curso 10 -->
+          <article
+            class="course-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            data-category="ia" data-title="Agile Metrics and Analytics with AI for IT Leaders"
+            data-keywords="metricas agiles analitica predictive monte carlo dashboards data driven lideres agiles">
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <span
+                  class="text-xs font-mono px-3 py-1 rounded-full bg-brand-cyan/15 text-brand-cyan font-semibold border border-brand-cyan/30">AI for IT Teams</span>
+                <span class="text-xs text-gray-400 flex items-center gap-1 font-mono"><i data-lucide="clock"
+                    class="w-3.5 h-3.5 text-brand-cyan"></i> 16 hrs</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-2 leading-snug">Agile Metrics & Data Analytics with AI</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Make strategic decisions grounded in real data. Implement predictive Monte Carlo simulations and AI-automated dashboards to forecast delivery with confidence.
+              </p>
+              <div class="space-y-2 mb-6">
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Throughput, Cycle Time and Probabilistic Forecasting</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Monte Carlo simulation for realistic delivery dates</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-gray-300">
+                  <i data-lucide="check" class="w-4 h-4 text-emerald-400 flex-shrink-0"></i>
+                  <span>Predictive bottleneck detection with Machine Learning</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+              <button type="button" onclick="openCourseModal(10)"
+                class="text-sm font-semibold text-brand-cyan hover:text-brand-pink transition inline-flex items-center gap-1">
+                View Syllabus <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+              <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20information%20about%20the%20Agile%20Metrics%20with%20AI%20course"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-brand-cyan hover:text-white transition text-gray-200"> Get a quote </a>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- Botones Cargar Más / Mostrar Menos Cursos -->
+        <div id="load-more-container" class="text-center mt-12 mb-4">
+          <button id="load-more-btn" type="button"
+            class="group px-8 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-white font-semibold text-sm sm:text-base border border-white/15 hover:border-brand-cyan/50 transition-all duration-300 shadow-lg hover:shadow-cyan-500/20 inline-flex items-center gap-2.5 backdrop-blur-sm hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+            aria-label="Load more courses"> <span>Load more courses</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-cyan transition-transform duration-300 group-hover:translate-y-0.5"></i>
+          </button>
+          <button id="show-less-btn" type="button"
+            class="hidden group px-8 py-3.5 rounded-full bg-white/5 hover:bg-white/10 text-white font-semibold text-sm sm:text-base border border-white/15 hover:border-brand-orange/50 transition-all duration-300 shadow-lg hover:shadow-orange-500/20 inline-flex items-center gap-2.5 backdrop-blur-sm hover:scale-[1.03] active:scale-[0.98] cursor-pointer"
+            aria-label="Show fewer courses"> <span>Show less</span>
+            <i data-lucide="chevron-up" class="w-4 h-4 text-brand-orange transition-transform duration-300 group-hover:-translate-y-0.5"></i>
+          </button>
+          <p id="load-more-info" class="text-xs text-gray-500 mt-2.5 font-mono">
+            Showing <span id="current-visible-count">3</span> of <span id="total-visible-count">10</span> courses
+          </p>
+        </div>
+
+        <!-- Mensaje cuando no hay resultados de búsqueda -->
+        <div id="no-courses-msg" class="hidden text-center py-16">
+          <i data-lucide="search-x" class="w-12 h-12 mx-auto text-gray-500 mb-3"></i>
+          <h3 class="text-xl font-bold text-white mb-2">No courses match your search</h3>
+          <p class="text-gray-400 text-sm max-w-md mx-auto mb-6">Try another keyword or get in touch so we can design a tailored program for you.</p>
+          <button type="button" onclick="resetFilters()"
+            class="px-6 py-2.5 rounded-full bg-brand-cyan/20 text-brand-cyan border border-brand-cyan/40 text-sm font-semibold hover:bg-brand-cyan/30 transition"> See all courses </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== SECCIÓN IN-COMPANY PARA EMPRESAS ===== -->
+    <section class="py-20 px-6 relative bg-black/10">
+      <div class="max-w-6xl mx-auto">
+        <div
+          class="rounded-3xl border border-white/10 bg-gradient-to-br from-brand-orange/10 via-brand-pink/5 to-brand-cyan/10 p-8 sm:p-12 relative overflow-hidden backdrop-blur-md">
+          <div class="grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <span
+                class="font-mono text-brand-cyan text-xs tracking-widest uppercase border-l-2 border-brand-orange pl-3">// Corporate Solutions</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold mt-3 mb-4 text-white">Need to train <span class="bg-gradient-to-r from-brand-orange to-brand-pink bg-clip-text text-transparent">your team or company</span>?</h2>
+              <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+                We design tailored training programs based on your organization's real technical and business challenges. We adapt content, schedules and instructors to maximize your return on investment.
+              </p>
+
+              <div class="space-y-3 mb-8">
+                <div class="flex items-start gap-3">
+                  <div
+                    class="w-6 h-6 rounded-full bg-brand-cyan/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-cyan"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">Upfront Maturity Assessment</h4>
+                    <p class="text-xs text-gray-400">We assess your teams' current level to design the optimal learning path.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div
+                    class="w-6 h-6 rounded-full bg-brand-pink/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-pink"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">Your Company's Real Projects</h4>
+                    <p class="text-xs text-gray-400">Workshops and katas run on live challenges and initiatives from your own stack.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div
+                    class="w-6 h-6 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-brand-orange"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white">SENCE Tax Credit (Chile)</h4>
+                    <p class="text-xs text-gray-400">Take advantage of Chile's tax benefits for workforce training.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-4">
+                <a href="/en/contact?servicio=cursos"
+                  class="px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan font-bold hover:scale-105 transition shadow-lg text-white text-sm">
+                  Request an In-Company Proposal
+                </a>
+                <a href="https://wa.me/56949647862?text=Hi,%20I%27d%20like%20a%20quote%20for%20an%20in-company%20program%20for%20my%20company"
+                  target="_blank" rel="noopener noreferrer"
+                  class="px-6 py-3.5 rounded-full border border-white/20 hover:bg-white/5 transition font-semibold text-sm text-white inline-flex items-center gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i> Talk to an Advisor
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-black/20 border border-white/10 rounded-2xl p-6 sm:p-8 backdrop-blur-md">
+              <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                <i data-lucide="building-2" class="w-5 h-5 text-brand-cyan"></i>
+                Corporate Formats
+              </h3>
+              <div class="space-y-4 text-sm text-gray-300">
+                <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                  <div class="font-semibold text-brand-orange mb-1">1. Live Virtual Workshops</div>
+                  <p class="text-xs text-gray-400">Dynamic live sessions with interactive tools (Miro, GitHub, Cloud Labs).</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                  <div class="font-semibold text-brand-cyan mb-1">2. In-House / On-site</div>
+                  <p class="text-xs text-gray-400">Intensive, immersive bootcamps at your company's offices.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-white/5 border border-white/5">
+                  <div class="font-semibold text-brand-pink mb-1">3. Coaching & Post-Course Support</div>
+                  <p class="text-xs text-gray-400">One-on-one follow-up sessions with expert instructors to ensure real adoption.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ESPECÍFICO CURSOS ===== -->
+    <section class="py-20 px-6 relative">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase">// Courses FAQ</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2">Frequently Asked Questions about <span class="text-brand-orange">Training</span></h2>
+          <p class="text-gray-400 mt-2 text-sm sm:text-base">Key information about certifications, payment options and schedules.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5">
+            <div
+              class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors"
+              onclick="toggleCourseFAQ(this)">
+              <span>Do the courses grant official certification?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="text-gray-400 text-sm leading-relaxed">
+                Yes. All our programs include a certificate of completion issued by <strong>BrainTech Consulting</strong>, with digital verification and the academic hours completed. Courses such as SAFe® and Scrum Master include full preparation for the official international exam.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5">
+            <div
+              class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors"
+              onclick="toggleCourseFAQ(this)">
+              <span>Can courses be paid for through Chile's SENCE tax credit?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="text-gray-400 text-sm leading-relaxed">
+                Yes. We have a SENCE code for corporate programs through agreements with authorized OTIC/OTEC training bodies in Chile, allowing companies to deduct the cost of training from their corporate taxes.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5">
+            <div
+              class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors"
+              onclick="toggleCourseFAQ(this)">
+              <span>What happens if I miss a live session?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="text-gray-400 text-sm leading-relaxed">
+                All live classes are recorded in high definition and made available to students the next day on the course's private portal, along with the code repositories, templates and slides for each module.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5">
+            <div
+              class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors"
+              onclick="toggleCourseFAQ(this)">
+              <span>What payment methods are available?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4"></i>
+            </div>
+            <div class="faq-answer">
+              <div class="text-gray-400 text-sm leading-relaxed">
+                We accept bank transfers, credit/debit cards in installments, electronic invoicing for companies with 30-day terms, purchase orders and international payments via PayPal or SWIFT transfer.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FORMULARIO DE COTIZACIÓN DE CURSOS ===== -->
+    <section id="contacto-cursos" class="py-24 px-6 relative bg-black/10">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase">// Enroll or Get a Quote</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold mt-3">Start your <span
+              class="bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan bg-clip-text text-transparent">specialization</span>
+          </h2>
+          <p class="text-gray-400 mt-3 text-sm sm:text-base">Fill out the form and an academic advisor will contact you within 2 business hours.</p>
+        </div>
+
+        <form id="course-quote-form" action="/enviar-contacto.php" method="POST"
+          class="course-form space-y-6 bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-10 backdrop-blur-md">
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="text-sm text-gray-300 mb-1 block">Full name *</label>
+              <input type="text" name="name" id="quote-name" required placeholder="Your first and last name"
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 transition">
+            </div>
+            <div>
+              <label class="text-sm text-gray-300 mb-1 block">Email *</label>
+              <input type="email" name="email" id="quote-email" required placeholder="you@company.com"
+                class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 transition">
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <div>
+              <label class="text-sm text-gray-300 mb-1 block">Course of Interest *</label>
+              <select name="course_interest" id="quote-course" required
+                class="w-full bg-[#110d1a] border border-white/10 rounded-xl px-5 py-3 text-white transition">
+                <option value="Scrum Master Certified">Scrum Master Certified & Agile Coaching (24 hrs)</option>
+                <option value="SAFe 6.0 Leading SAFe">SAFe® 6.0 Leading SAFe (16 hrs)</option>
+                <option value="Product Owner & Product Management">Product Owner & Agile Product Management (20 hrs)
+                </option>
+                <option value="Kanban System Design">Kanban System Design (KSD / KMP I) (16 hrs)</option>
+                <option value="TDD Clean Code y Refactoring">TDD, Clean Code & Refactoring (32 hrs)</option>
+                <option value="Arquitectura de Microservicios">Microservices & Event-Driven Architecture (30 hrs) </option>
+                <option value="DevOps Practitioner y Kubernetes">DevOps Practitioner & Kubernetes (28 hrs)</option>
+                <option value="Cloud Architecture y FinOps">Cloud Architecture & FinOps (32 hrs)</option>
+                <option value="IA Generativa para Desarrolladores">Generative AI & Autonomous Agents for Devs (24 hrs) </option>
+                <option value="Metricas Agiles con IA">Agile Metrics & Data Analytics with AI (16 hrs)</option>
+                <option value="Capacitación In-Company a Medida">Tailored In-Company Training for Businesses</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm text-gray-300 mb-1 block">Format / Participants *</label>
+              <select name="participants" id="quote-participants"
+                class="w-full bg-[#110d1a] border border-white/10 rounded-xl px-5 py-3 text-white transition">
+                <option value="Individual (1 persona)">Individual Enrollment (1 person)</option>
+                <option value="Equipo pequeño (2 a 5 personas)">Small team (2 to 5 people)</option>
+                <option value="Empresa (+6 personas in-company)">Company (6+ people, in-company)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm text-gray-300 mb-1 block">Message or special requirements</label>
+            <textarea name="message" id="quote-message" rows="3"
+              placeholder="Let us know if you need a SENCE code, tentative dates or have specific questions..."
+              class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 transition resize-none"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan font-bold hover:shadow-xl hover:scale-[1.01] transition duration-200 text-white text-base">
+            Send Information Request
+          </button>
+
+          <div id="quote-form-success"
+            class="hidden text-center py-3 px-4 rounded-xl bg-brand-cyan/20 border border-brand-cyan/40 text-brand-cyan text-sm font-medium">
+            ✓ Request received! We'll contact you shortly with the full course sheet and pricing.
+          </div>
+          <div id="quote-form-error"
+            class="hidden text-center py-3 px-4 rounded-xl bg-red-500/20 border border-red-500/40 text-red-400 text-sm font-medium">
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="relative border-t border-white/5 py-8 sm:py-10 px-4 sm:px-6 bg-black/20 overflow-hidden"
+      role="contentinfo">
+      <div
+        class="max-w-6xl mx-auto relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-gray-500">
+        <div class="flex items-center gap-3">
+          <img src="/logo-bt-transparente.png" alt="BrainTech Consulting" class="h-8 w-auto object-contain opacity-60">
+          <span>© 2026 BrainTech Consulting — <strong class="text-gray-300">Agility</strong> and <strong class="text-gray-300">Digital Transformation</strong></span>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+          <a href="/en/"
+            class="text-sm font-medium text-brand-cyan hover:text-brand-pink transition-colors duration-300 border border-brand-cyan/30 px-3.5 py-1.5 rounded-full hover:bg-brand-cyan/10">
+            ← Back to Home
+          </a>
+          <a href="/en/contact?servicio=cursos"
+            class="text-sm font-medium text-brand-orange hover:text-brand-pink transition-colors duration-300 border border-brand-orange/30 px-3.5 py-1.5 rounded-full hover:bg-brand-orange/10">
+            Get a Course Quote
+          </a>
+          <span class="text-xs text-gray-600">|</span>
+          <span class="text-xs text-gray-600 font-medium uppercase tracking-wider">Follow us</span>
+
+          <div
+            class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+            <a href="#"
+              class="w-5 h-5 text-gray-400 hover:text-brand-cyan transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              aria-label="LinkedIn" title="LinkedIn">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.48 1.48 0 1 0 0 2.96 1.48 1.48 0 0 0 0-2.96z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-5 h-5 text-gray-400 hover:text-brand-pink transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              aria-label="Twitter" title="Twitter">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-5 h-5 text-gray-400 hover:text-blue-500 transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              aria-label="Facebook" title="Facebook">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.5C10 7.01 11.49 5.65 13.75 5.65c1.08 0 2.21.19 2.21.19v2.43h-1.25c-1.23 0-1.61.77-1.61 1.56V12h2.74l-.44 3h-2.3v6.8c4.56-.93 8-4.96 8-9.8z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-5 h-5 text-gray-400 hover:text-purple-500 transition-all duration-300 hover:scale-110 flex items-center justify-center"
+              aria-label="Instagram" title="Instagram">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== ACCIONES FLOTANTES (CAMPUS & WHATSAPP) ===== -->
+    <div class="floating-container" aria-label="Floating shortcuts">
+      <!-- Botón Flotante Campus con Burbuja de Texto -->
+      <a href="https://campus.braintech.lat" target="_blank" rel="noopener noreferrer" class="float-campus group"
+        aria-label="Log in to the BrainTech Virtual Campus" title="BrainTech Virtual Campus">
+        <span class="campus-bubble">
+          <span class="campus-bubble-dot"></span>
+          <span class="campus-bubble-text">Campus login</span>
+        </span>
+        <span class="campus-btn-circle">
+          <i data-lucide="graduation-cap" class="w-6 h-6 text-white"></i>
+        </span>
+      </a>
+
+      <!-- Botón Flotante WhatsApp Cursos (+56 9 4964 7862) -->
+      <a href="https://wa.me/56949647862?text=Hi%21%20I%27d%20like%20to%20receive%20information%20about%20BrainTech%20Consulting%27s%20courses%20and%20certifications."
+        class="float-whatsapp" target="_blank" rel="noopener noreferrer"
+        aria-label="Contact us on WhatsApp (+56 9 4964 7862)" title="Contact us on WhatsApp (+56 9 4964 7862)">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 sm:w-8 sm:h-8 fill-current text-white"
+          viewBox="0 0 24 24">
+          <path
+            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== MODAL DE DETALLE DEL CURSO ===== -->
+  <div id="course-modal"
+    class="fixed inset-0 z-[10000] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm overflow-y-auto"
+    role="dialog" aria-modal="true">
+    <div id="course-modal-content"
+      class="bg-[#110d1a] border border-white/10 rounded-3xl max-w-2xl w-full p-6 sm:p-8 my-8 relative shadow-2xl text-left">
+      <button type="button" onclick="closeCourseModal()"
+        class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 text-gray-300 hover:text-white hover:bg-white/20 flex items-center justify-center transition"
+        aria-label="Close">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="modal-body">
+        <!-- Contenido inyectado dinámicamente vía JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      initSiteTheme();
+      initCourseFilters();
+      initCourseQuoteForm();
+    });
+
+    // ===== SISTEMA DE TEMA CLARO / OSCURO =====
+    function getSiteTheme() {
+      return localStorage.getItem('bt_theme') || 'dark';
+    }
+
+    function applySiteTheme(theme) {
+      const isLight = theme === 'light';
+      if (isLight) {
+        document.documentElement.classList.add('theme-light');
+        document.documentElement.classList.remove('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f8fafc');
+      } else {
+        document.documentElement.classList.remove('theme-light');
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#09070f');
+      }
+
+      document.querySelectorAll('.theme-mobile-text').forEach(el => {
+        el.textContent = isLight ? 'Dark mode' : 'Light mode';
+      });
+      document.querySelectorAll('#theme-toggle-btn, #theme-toggle-mobile-header-btn').forEach(btn => {
+        btn.setAttribute('title', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+        btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+      });
+    }
+
+    window.toggleSiteTheme = function () {
+      const current = document.documentElement.classList.contains('theme-light') ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem('bt_theme', next);
+      applySiteTheme(next);
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    };
+
+    function initSiteTheme() {
+      const current = getSiteTheme();
+      applySiteTheme(current);
+
+      const desktopBtn = document.getElementById('theme-toggle-btn');
+      if (desktopBtn) desktopBtn.addEventListener('click', window.toggleSiteTheme);
+
+      const mobileBtn = document.getElementById('theme-toggle-mobile-btn');
+      if (mobileBtn) mobileBtn.addEventListener('click', window.toggleSiteTheme);
+    }
+
+    // ===== MENÚ MÓVIL =====
+
+    // ===== MENÚ PRINCIPAL: isla que se compacta al hacer scroll, indicador deslizante y menú móvil =====
+    (function initNav() {
+      const navbar = document.getElementById('navbar');
+      const links = document.getElementById('nav-links');
+      const burger = document.getElementById('mobile-menu-btn');
+      const sheet = document.getElementById('mobile-menu');
+      if (!navbar) return;
+
+      const onScroll = () => navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (links) {
+        const indicator = links.querySelector('.nav-indicator');
+        const moveTo = el => {
+          if (!el) { indicator.style.opacity = '0'; return; }
+          const a = el.getBoundingClientRect(), b = links.getBoundingClientRect();
+          indicator.style.width = a.width + 'px';
+          indicator.style.transform = `translateX(${a.left - b.left}px)`;
+          indicator.style.opacity = '1';
+        };
+        const rest = () => moveTo(links.querySelector('.nav-link[aria-current="page"]'));
+        links.querySelectorAll('.nav-link').forEach(a => {
+          a.addEventListener('mouseenter', () => moveTo(a));
+          a.addEventListener('focus', () => moveTo(a));
+        });
+        links.addEventListener('mouseleave', rest);
+        window.addEventListener('resize', rest);
+        window.addEventListener('navchange', rest);
+        setTimeout(rest, 50);
+
+        const mega = links.querySelector('.has-mega');
+        const trigger = mega?.querySelector('[aria-haspopup]');
+        if (mega && trigger) {
+          const set = v => trigger.setAttribute('aria-expanded', v);
+          mega.addEventListener('mouseenter', () => set('true'));
+          mega.addEventListener('mouseleave', () => set('false'));
+          mega.addEventListener('focusin', () => set('true'));
+          mega.addEventListener('focusout', e => { if (!mega.contains(e.relatedTarget)) set('false'); });
+          mega.addEventListener('keydown', e => { if (e.key === 'Escape') { document.activeElement.blur(); set('false'); } });
+          // Al elegir un servicio el mega menú se cierra aunque el mouse siga encima
+          mega.querySelectorAll('.mega a').forEach(a => a.addEventListener('click', () => {
+            mega.classList.add('is-closing');
+            document.activeElement.blur();
+            setTimeout(() => mega.classList.remove('is-closing'), 400);
+          }));
+        }
+      }
+
+      function setMenu(open) {
+        if (!burger || !sheet) return;
+        sheet.classList.toggle('hidden', !open);
+        burger.setAttribute('aria-expanded', open);
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        document.documentElement.classList.toggle('menu-open', open);
+      }
+      window.closeMobileMenu = () => setMenu(false);
+      if (burger && sheet) {
+        burger.addEventListener('click', e => { e.stopPropagation(); setMenu(sheet.classList.contains('hidden')); });
+        sheet.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+        window.matchMedia('(min-width: 900px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+      }
+    })();
+
+    // ===== FAQ TOGGLE =====
+    window.toggleCourseFAQ = function (element) {
+      const answer = element.nextElementSibling;
+      const chevron = element.querySelector('.faq-chevron');
+      const isOpen = answer.classList.contains('open');
+      document.querySelectorAll('.faq-answer').forEach(el => {
+        if (el !== answer) {
+          el.classList.remove('open');
+          el.previousElementSibling.querySelector('.faq-chevron')?.classList.remove('rotated');
+        }
+      });
+      if (isOpen) {
+        answer.classList.remove('open');
+        chevron?.classList.remove('rotated');
+      } else {
+        answer.classList.add('open');
+        chevron?.classList.add('rotated');
+      }
+    };
+
+    // ===== BASE DE DATOS DE CURSOS PARA DETALLE MODAL =====
+    const coursesData = {
+      1: {
+        title: "Scrum Master Certified & Agile Coaching",
+        category: "Agility & Scrum",
+        duration: "24 academic hours (Live online)",
+        badge: "International Certification",
+        description: "Comprehensive training to lead agile teams successfully. Learn advanced facilitation techniques, team coaching, effective retrospective formats and how to remove systemic impediments in traditional or transforming organizations.",
+        modules: [
+          "Module 1: Agile Mindset, the Manifesto and the Evolution of Scrum (2020 Guide).",
+          "Module 2: Responsibilities of the Scrum Master vs the Agile Coach.",
+          "Module 3: High-Impact Agile Events (Sprint Planning, Daily, Review, Retrospective).",
+          "Module 4: Flow Metrics and Predictability (Velocity, Burndown, Throughput, CFD).",
+          "Module 5: Conflict Management, Team Psychology and Servant Leadership.",
+          "Module 6: Mock Exam and Preparation for the International Certification Exam."
+        ],
+        target: "Scrum Masters, Tech Leads, Project Managers, Product Owners and professionals who want to lead agile transformation.",
+        prerequisites: "General knowledge of software development or project management.",
+        whatsappText: "Hi, I'd like detailed information and dates for the Scrum Master Certified & Agile Coaching course"
+      },
+      2: {
+        title: "SAFe® 6.0: Leading SAFe (SAFe Agilist)",
+        category: "Agility & Scrum",
+        duration: "16 hours (Live online / In-Company)",
+        badge: "Official Scaled Agile Certification",
+        description: "Lead agility at scale in large enterprises. Learn how to align multiple agile teams around shared business goals through Agile Release Trains (ARTs) and synchronized PI Planning events.",
+        modules: [
+          "Module 1: Introduction to the Scaled Agile Framework (SAFe 6.0) and Business Agility.",
+          "Module 2: Adopting the Lean-Agile Mindset and SAFe Principles.",
+          "Module 3: Building and Launching Agile Release Trains (ARTs).",
+          "Module 4: Full PI (Program Increment) Planning Simulation.",
+          "Module 5: Continuous Delivery with DevOps and Release on Demand.",
+          "Module 6: Lean Portfolio Management and Agile Governance."
+        ],
+        target: "Transformation Leaders, IT Managers, Agile Coaches, Release Train Engineers (RTEs) and Enterprise Architects.",
+        prerequisites: "At least 1 year of experience with Scrum or agile methodologies.",
+        whatsappText: "Hi, I'd like detailed information about the official SAFe 6.0 Leading SAFe certification"
+      },
+      3: {
+        title: "Product Owner & Agile Product Management",
+        category: "Product Management",
+        duration: "20 academic hours (Live online)",
+        badge: "Skills Certification",
+        description: "Learn to turn ambiguous requirements into successful digital products. Connect the company's business vision with technical delivery through continuous Discovery, value-based prioritization and strategic alignment.",
+        modules: [
+          "Module 1: The 21st-Century Product Owner vs the Traditional Product Manager.",
+          "Module 2: Product Discovery: Design Thinking, Lean Inception and Rapid Prototyping.",
+          "Module 3: User Story Mapping, Story Splitting and Acceptance Criteria.",
+          "Module 4: Advanced Prioritization: WSJF, Kano, MoSCoW and RICE Score.",
+          "Module 5: Measuring Success: OKRs, North Star Metric and Value Stream Mapping.",
+          "Module 6: Stakeholder Management and Negotiating Technical Debt."
+        ],
+        target: "Product Owners, Business Analysts, Product Managers and leaders who set the product's direction.",
+        prerequisites: "Basic knowledge of Scrum.",
+        whatsappText: "Hi, I'd like information about the Product Owner & Agile Product Management course"
+      },
+      4: {
+        title: "Kanban System Design (KSD / KMP I)",
+        category: "Agility & Scrum",
+        duration: "16 academic hours (Live online)",
+        badge: "Kanban Method Accreditation",
+        description: "Optimize the delivery of your services by visualizing work, limiting work in progress (WIP) and managing bottlenecks to reduce the lead time of your initiatives.",
+        modules: [
+          "Module 1: Core Principles and Practices of the Kanban Method.",
+          "Module 2: Systems Thinking and the STATIK Approach, Step by Step.",
+          "Module 3: Designing High-Complexity Kanban Boards and Multi-Level Flows.",
+          "Module 4: Classes of Service, Explicit Policies and Service Agreements (SLA/SLE).",
+          "Module 5: Flow Metrics: Lead Time, Cycle Time, Throughput and CFD Diagrams.",
+          "Module 6: Kanban Cadences and Continuous Improvement Mechanisms (Kaizen)."
+        ],
+        target: "Support leads, IT operations, Tech Leads and development managers who need predictability without the rigidity of fixed sprints.",
+        prerequisites: "None in particular.",
+        whatsappText: "Hi, I'd like a quote for the Kanban System Design KSD course"
+      },
+      5: {
+        title: "TDD, Clean Code & Refactoring Hands-On",
+        category: "Software Engineering",
+        duration: "32 hours (100% Hands-On Coding Workshop)",
+        badge: "Hands-On Specialization",
+        description: "Leave production bugs and the fear of touching old code behind. Learn test-driven development (TDD), real-world SOLID principles, clean design patterns and safe refactoring techniques.",
+        modules: [
+          "Module 1: Test-Driven Development Fundamentals (Red-Green-Refactor Cycle).",
+          "Module 2: SOLID Principles and Clean Code in Real Applications.",
+          "Module 3: Test Doubles: Mocks, Stubs, Spies and Fakes Without Over-Engineering.",
+          "Module 4: Refactoring Techniques: Spotting Code Smells and Safe Extractions.",
+          "Module 5: Strategies to Tame and Test Legacy Code Without Breaking Functionality.",
+          "Module 6: Effective Pair Programming and Code Reviews in Agile Teams."
+        ],
+        target: "Frontend and Backend Developers, Software Engineers, Tech Leads and QA Automation engineers.",
+        prerequisites: "Programming experience in any language (JavaScript/TypeScript, Java, Python, C# or Go).",
+        whatsappText: "Hi, I'd like the detailed syllabus for TDD, Clean Code & Refactoring"
+      },
+      6: {
+        title: "Microservices & Event-Driven Architecture",
+        category: "Software Engineering",
+        duration: "30 hours (Live online)",
+        badge: "Advanced Architecture",
+        description: "Learn to break down monoliths and build distributed, scalable and resilient architectures using Domain-Driven Design (DDD), Kafka messaging and eventual consistency patterns.",
+        modules: [
+          "Module 1: From Monoliths to Microservices: When, Why and How to Migrate.",
+          "Module 2: Domain-Driven Design (DDD): Bounded Contexts, Aggregates and Entities.",
+          "Module 3: Asynchronous & Event-Driven Communication with Apache Kafka and RabbitMQ.",
+          "Module 4: Handling Distributed Transactions: the Saga Pattern (Orchestration vs Choreography).",
+          "Module 5: CQRS (Command Query Responsibility Segregation) and Event Sourcing.",
+          "Module 6: Microservices Observability: OpenTelemetry, Distributed Tracing and Logging."
+        ],
+        target: "Software Architects, Tech Leads and Senior Developers.",
+        prerequisites: "Experience with backend development and web architectures.",
+        whatsappText: "Hi, I'd like information about the Microservices & Event-Driven Architecture course"
+      },
+      7: {
+        title: "DevOps Practitioner & Kubernetes in Production",
+        category: "DevOps & Cloud",
+        duration: "28 hours (Hands-on Labs)",
+        badge: "Hands-on Lab Certificate",
+        description: "Speed up your delivery cycle. Master Docker, microservice packaging, automated CI/CD pipelines and orchestration with Kubernetes.",
+        modules: [
+          "Module 1: DevOps Philosophy, DORA Metrics and Process Automation.",
+          "Module 2: Containers with Docker: Optimization, Multi-stage Builds and Security.",
+          "Module 3: CI/CD Pipelines with GitHub Actions and GitLab CI.",
+          "Module 4: Kubernetes Architecture: Pods, Deployments, Services and Ingress.",
+          "Module 5: Cluster Configuration, Helm Charts and GitOps with ArgoCD.",
+          "Module 6: Cluster Monitoring and Alerting with Prometheus and Grafana."
+        ],
+        target: "DevOps Engineers, SysAdmins, Developers and Infrastructure Leads.",
+        prerequisites: "Knowledge of Linux and the basic command line.",
+        whatsappText: "Hi, I'd like information about the DevOps Practitioner & Kubernetes course"
+      },
+      8: {
+        title: "Cloud Architecture & FinOps (AWS / Azure)",
+        category: "DevOps & Cloud",
+        duration: "32 academic hours",
+        badge: "Cloud Certification Prep",
+        description: "Design highly available cloud architectures with layered security and financial optimization through FinOps practices to avoid runaway costs.",
+        modules: [
+          "Module 1: Well-Architected Framework: High Availability, Resilience and DR.",
+          "Module 2: Infrastructure as Code (IaC) with Terraform and Reusable Modules.",
+          "Module 3: Virtual Networks (VPC, Subnets, Gateways) and Zero-Trust Security.",
+          "Module 4: Serverless Architectures and Managed Containers (ECS/EKS/AKS).",
+          "Module 5: FinOps Culture: Cost Allocation, Tagging and Reserved Instances.",
+          "Module 6: Cloud Governance, Compliance and Security Auditing."
+        ],
+        target: "Cloud Engineers, IT Architects, Security Engineers and Operations Leads.",
+        prerequisites: "Basic understanding of Cloud Computing (AWS or Azure).",
+        whatsappText: "Hi, I'm interested in the Cloud Architecture & FinOps course"
+      },
+      9: {
+        title: "Generative AI & Autonomous Agents for Developers",
+        category: "AI for IT Teams",
+        duration: "24 hours (Hands-on with AI)",
+        badge: "Cutting-Edge Technology",
+        description: "Bring language models and artificial intelligence straight into your programming workflow. Automate tests, generate secure code and build autonomous agents for complex tasks.",
+        modules: [
+          "Module 1: The AI Ecosystem for Developers (Copilot, Cursor, open and proprietary LLMs).",
+          "Module 2: Advanced Prompt Engineering for Code: Few-shot, Chain-of-Thought and Context Windows.",
+          "Module 3: Automatic Generation of Unit Tests, E2E Tests and Technical Documentation.",
+          "Module 4: Integrating AI APIs (Gemini, Claude, OpenAI) into Web and Backend Applications.",
+          "Module 5: Autonomous Agent Architecture: Tool Calling, Memory and MCP (Model Context Protocol).",
+          "Module 6: Security, Data Privacy and Intellectual Property in AI-Assisted Code."
+        ],
+        target: "Software Developers, QA Engineers, Tech Leads and technology enthusiasts.",
+        prerequisites: "Programming knowledge in any language.",
+        whatsappText: "Hi, I'd like information about the Generative AI & Agents for Developers course"
+      },
+      10: {
+        title: "Agile Metrics & Data Analytics with AI for IT Leaders",
+        category: "AI for IT Teams",
+        duration: "16 academic hours",
+        badge: "Data-Driven Leadership",
+        description: "Move beyond gut-feel estimates and use predictive analytics. Learn to apply probabilistic Monte Carlo simulations and AI dashboards to forecast delivery with scientific precision.",
+        modules: [
+          "Module 1: Why Traditional Estimates Fail (Story Points vs Real Flow).",
+          "Module 2: The 4 Key Flow Metrics: Throughput, Cycle Time, WIP and Work Item Age.",
+          "Module 3: Probabilistic Forecasting with Monte Carlo Simulation, Step by Step.",
+          "Module 4: AI-Automated Dashboards and Predictive Trend Analysis.",
+          "Module 5: How to Communicate Delivery Dates to Senior Leadership with Confidence.",
+          "Module 6: Early Detection of Blockers and Bottlenecks with Machine Learning Algorithms."
+        ],
+        target: "Agile Coaches, Scrum Masters, IT Managers, CTOs and Project Directors.",
+        prerequisites: "Knowledge of agile management.",
+        whatsappText: "Hi, I'd like information about the Agile Metrics & Analytics with AI course"
+      }
+    };
+
+    // Modal functions
+    window.openCourseModal = function (courseId) {
+      const course = coursesData[courseId];
+      if (!course) return;
+
+      const modal = document.getElementById('course-modal');
+      const body = document.getElementById('modal-body');
+
+      const modulesHtml = course.modules.map(mod => `
+        <li class="flex items-start gap-2.5 text-xs sm:text-sm text-gray-300">
+          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5"></i>
+          <span>${mod}</span>
+        </li>
+      `).join('');
+
+      body.innerHTML = `
+        <div class="mb-4">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-brand-cyan/20 text-brand-cyan font-bold">${course.category}</span>
+            <span class="text-xs font-mono px-3 py-1 rounded-full bg-brand-orange/20 text-brand-orange font-bold">${course.badge}</span>
+            <span class="text-xs text-gray-400 font-mono ml-auto">${course.duration}</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">${course.title}</h3>
+        </div>
+
+        <p class="text-gray-300 text-sm leading-relaxed mb-6">${course.description}</p>
+
+        <div class="mb-6">
+          <h4 class="text-sm font-bold text-brand-cyan uppercase tracking-wider font-mono mb-3">// Content and Modules</h4>
+          <ul class="space-y-2.5 bg-white/5 border border-white/5 rounded-2xl p-4 sm:p-5">
+            ${modulesHtml}
+          </ul>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-6 text-xs text-gray-300">
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+            <strong class="text-white block mb-1">Who it's for:</strong>
+            ${course.target}
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/5 border border-white/5">
+            <strong class="text-white block mb-1">Prerequisites:</strong>
+            ${course.prerequisites}
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+          <a href="https://wa.me/56949647862?text=${encodeURIComponent(course.whatsappText)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan text-white text-center font-bold hover:scale-[1.02] transition shadow-lg text-sm flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Get a quote on WhatsApp
+          </a>
+          <button type="button" onclick="selectCourseInForm('${course.title.replace(/'/g, "\\'")}')" class="py-3 px-5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold transition text-sm text-center">
+            Request Course Sheet by Email
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    };
+
+    window.closeCourseModal = function () {
+      const modal = document.getElementById('course-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = 'auto';
+    };
+
+    document.getElementById('course-modal')?.addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeCourseModal();
+      }
+    });
+
+    window.selectCourseInForm = function (courseTitle) {
+      closeCourseModal();
+      const select = document.getElementById('quote-course');
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].text.toLowerCase().includes(courseTitle.toLowerCase()) || courseTitle.toLowerCase().includes(select.options[i].value.toLowerCase())) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      const formSection = document.getElementById('contacto-cursos');
+      if (formSection) {
+        formSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    // ===== FILTRO Y BÚSQUEDA EN TIEMPO REAL CON PAGINACIÓN (DE A 3) =====
+    function initCourseFilters() {
+      const searchInput = document.getElementById('course-search');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = Array.from(document.querySelectorAll('.course-card'));
+      const noCoursesMsg = document.getElementById('no-courses-msg');
+      const countEl = document.getElementById('course-count');
+      const loadMoreContainer = document.getElementById('load-more-container');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const showLessBtn = document.getElementById('show-less-btn');
+      const currentVisibleCountEl = document.getElementById('current-visible-count');
+      const totalVisibleCountEl = document.getElementById('total-visible-count');
+
+      const BATCH_SIZE = 3;
+      let visibleLimit = BATCH_SIZE;
+      let currentCategory = 'all';
+
+      function applyFilter(isLoadMoreAction = false) {
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+        // 1. Filtrar las tarjetas que coinciden con categoría y búsqueda
+        const matchingCards = cards.filter(card => {
+          const category = card.getAttribute('data-category') || '';
+          const title = (card.getAttribute('data-title') || '').toLowerCase();
+          const keywords = (card.getAttribute('data-keywords') || '').toLowerCase();
+          const content = card.textContent.toLowerCase();
+
+          const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+          const matchesQuery = (!query || title.includes(query) || keywords.includes(query) || content.includes(query));
+
+          return matchesCategory && matchesQuery;
+        });
+
+        const totalMatching = matchingCards.length;
+
+        // Si es cambio de filtro o búsqueda (no 'cargar más'), reseteamos el límite a los primeros BATCH_SIZE
+        if (!isLoadMoreAction) {
+          visibleLimit = BATCH_SIZE;
+        }
+
+        // 2. Ocultar todas las tarjetas que no coinciden con la búsqueda/categoría
+        cards.forEach(card => {
+          if (!matchingCards.includes(card)) {
+            card.classList.add('hidden');
+            card.classList.remove('animate-fade-in');
+            card.style.animationDelay = '';
+          }
+        });
+
+        // 3. Mostrar las tarjetas que coinciden hasta el límite visible
+        matchingCards.forEach((card, index) => {
+          if (index < visibleLimit) {
+            const wasHidden = card.classList.contains('hidden');
+            card.classList.remove('hidden');
+
+            // Solo animar si la tarjeta estaba oculta (aparición suave, no brusca)
+            if (wasHidden) {
+              card.classList.remove('animate-fade-in');
+              void card.offsetWidth; // Forzar reflow para reiniciar animación limpia
+              card.classList.add('animate-fade-in');
+
+              // Retardo escalonado (stagger) para un despliegue armónico
+              const staggerIndex = isLoadMoreAction ? (index % BATCH_SIZE) : Math.min(index, 3);
+              card.style.animationDelay = `${staggerIndex * 75}ms`;
+
+              // Al terminar la animación se remueve la clase para no alterar transform en hover
+              card.addEventListener('animationend', function handleAnimEnd() {
+                card.classList.remove('animate-fade-in');
+                card.style.animationDelay = '';
+                card.removeEventListener('animationend', handleAnimEnd);
+              }, { once: true });
+            }
+          } else {
+            card.classList.add('hidden');
+            card.classList.remove('animate-fade-in');
+            card.style.animationDelay = '';
+          }
+        });
+
+        // 4. Actualizar contadores informativos
+        const currentDisplayed = Math.min(visibleLimit, totalMatching);
+        if (countEl) {
+          if (totalMatching === 0) {
+            countEl.textContent = '0 courses found';
+          } else {
+            countEl.textContent = `Showing ${currentDisplayed} of ${totalMatching} courses`;
+          }
+        }
+
+        // 5. Mostrar u ocultar mensaje de "sin resultados"
+        if (totalMatching === 0) {
+          noCoursesMsg?.classList.remove('hidden');
+        } else {
+          noCoursesMsg?.classList.add('hidden');
+        }
+
+        // 6. Gestionar visibilidad de los botones "Cargar más" y "Mostrar menos"
+        if (loadMoreContainer) {
+          if (totalMatching <= BATCH_SIZE) {
+            // Si hay 3 o menos cursos en total, no se requieren botones
+            loadMoreContainer.classList.add('hidden');
+          } else if (currentDisplayed < totalMatching) {
+            // Aún quedan cursos por desplegar -> Mostrar "Cargar más"
+            loadMoreContainer.classList.remove('hidden');
+            loadMoreBtn?.classList.remove('hidden');
+            showLessBtn?.classList.add('hidden');
+            if (currentVisibleCountEl) currentVisibleCountEl.textContent = currentDisplayed;
+            if (totalVisibleCountEl) totalVisibleCountEl.textContent = totalMatching;
+          } else {
+            // Se han desplegado todos los cursos -> Mostrar "Mostrar menos"
+            loadMoreContainer.classList.remove('hidden');
+            loadMoreBtn?.classList.add('hidden');
+            showLessBtn?.classList.remove('hidden');
+            if (currentVisibleCountEl) currentVisibleCountEl.textContent = totalMatching;
+            if (totalVisibleCountEl) totalVisibleCountEl.textContent = totalMatching;
+          }
+        }
+      }
+
+      // Evento de clic en "Cargar más"
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', function () {
+          visibleLimit += BATCH_SIZE;
+          applyFilter(true);
+        });
+      }
+
+      // Evento de clic en "Mostrar menos" (vuelve a mostrar solo 3 y desplaza al inicio del catálogo)
+      if (showLessBtn) {
+        showLessBtn.addEventListener('click', function () {
+          visibleLimit = BATCH_SIZE;
+          applyFilter(false);
+
+          const catalogoSection = document.getElementById('catalogo');
+          if (catalogoSection) {
+            catalogoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      }
+
+      // Eventos de botones de categoría
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-gradient-to-r', 'from-brand-orange', 'to-brand-pink', 'text-white', 'shadow-md');
+            b.classList.add('bg-white/5', 'border', 'border-white/10', 'text-gray-300');
+          });
+
+          this.classList.add('active', 'bg-gradient-to-r', 'from-brand-orange', 'to-brand-pink', 'text-white', 'shadow-md');
+          this.classList.remove('bg-white/5', 'border', 'border-white/10', 'text-gray-300');
+
+          currentCategory = this.getAttribute('data-category') || 'all';
+          applyFilter(false);
+        });
+      });
+
+      // Evento de búsqueda en tiempo real
+      searchInput?.addEventListener('input', function () {
+        applyFilter(false);
+      });
+
+      // Resetear filtros y volver al estado inicial
+      window.resetFilters = function () {
+        if (searchInput) searchInput.value = '';
+        currentCategory = 'all';
+        const allBtn = document.querySelector('.filter-btn[data-category="all"]');
+        if (allBtn) {
+          allBtn.click();
+        } else {
+          applyFilter(false);
+        }
+      };
+
+      // Inicialización de la vista
+      applyFilter(false);
+
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    }
+
+    // ===== ENVÍO AJAX DEL FORMULARIO DE COTIZACIÓN DE CURSOS =====
+    function initCourseQuoteForm() {
+      const form = document.getElementById('course-quote-form');
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        const successBox = document.getElementById('quote-form-success');
+        const errorBox = document.getElementById('quote-form-error');
+
+        successBox.classList.add('hidden');
+        errorBox.classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending request...';
+
+        const name = document.getElementById('quote-name').value;
+        const email = document.getElementById('quote-email').value;
+        const course = document.getElementById('quote-course').value;
+        const participants = document.getElementById('quote-participants').value;
+        const userMsg = document.getElementById('quote-message').value;
+
+        const compositeMessage = `[COURSE / CERTIFICATION REQUEST · EN]\nCourse of interest: ${course}\nFormat / Participants: ${participants}\nAdditional details: ${userMsg || 'No additional details'}`;
+
+        const formData = new FormData();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('message', compositeMessage);
+
+        try {
+          const response = await fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+          const result = await response.json();
+          if (response.ok && result.success) {
+            successBox.textContent = result.message || '✓ Request received! We\'ll contact you shortly with the details and syllabus.';
+            successBox.classList.remove('hidden');
+            form.reset();
+          } else {
+            errorBox.textContent = result.message || 'There was an error processing your request. Please try again.';
+            errorBox.classList.remove('hidden');
+          }
+        } catch (err) {
+          errorBox.textContent = 'Could not reach the server. You can contact us directly on WhatsApp at +56 9 4964 7862.';
+          errorBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    }
+  
+    // ===== SELECTOR DE IDIOMA: apunta siempre a la página equivalente en el otro idioma =====
+    (function initLangSwitch() {
+      const PAIRS = [['/', '/en/'], ['/nosotros', '/en/about'], ['/servicios', '/en/services'], ['/faq', '/en/faq'], ['/contacto', '/en/contact'], ['/cursos.html', '/en/courses.html']];
+      const isEn = document.documentElement.lang === 'en';
+      const norm = p => p.replace(/\/index\.html$/, '/').replace(/\.html$/, '').replace(/\/+$/, '') || '/';
+      const update = () => {
+        const path = norm(location.pathname);
+        const pair = PAIRS.find(([es, en]) => norm(isEn ? en : es) === path);
+        const target = pair ? pair[isEn ? 0 : 1] : (isEn ? '/' : '/en/');
+        document.querySelectorAll('.lang-switch').forEach(a => { a.href = target + location.search + location.hash; });
+      };
+      window.addEventListener('navchange', update);
+      window.addEventListener('hashchange', update);
+      window.addEventListener('popstate', update);
+      update();
+    })();
+  </script>
+</body>
+
+</html>

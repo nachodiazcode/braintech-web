@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  
+  <title>BrainTech Consulting | Consultoría TI y Transformación Digital</title>
+  <meta name="description" content="Consultoría TI especializada en transformación digital, desarrollo de software, capacitación Agile y reclutamiento tecnológico. Impulsamos tu negocio con innovación.">
+  <meta name="keywords" content="consultoría TI, transformación digital, desarrollo de software, capacitación Agile, reclutamiento TI, BrainTech, consultoría tecnológica">
+  <meta name="author" content="BrainTech Consulting">
+  <meta name="copyright" content="BrainTech Consulting">
+  
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="alternate" hreflang="es" href="https://braintech.lat/">
+  <link rel="canonical" href="https://braintech.lat/">
+  
+  <meta name="theme-color" content="#09070f">
+  <meta name="color-scheme" content="dark light">
+  
+  <script>
+    (function() {
+      var saved = localStorage.getItem('bt_theme') || 'dark';
+      if (saved === 'light') {
+        document.documentElement.classList.add('theme-light');
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('theme-light');
+      }
+    })();
+  </script>
+  
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23e65c00'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/%3E%3C/svg%3E">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            mono: ['Space Mono', 'monospace']
+          },
+          colors: {
+            brand: {
+              orange: '#ff6b35',
+              pink: '#d81159',
+              purple: '#8f2d56',
+              cyan: '#00b4d8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #09070f; }
+    body { background: #09070f; font-family: 'Outfit', sans-serif; }
+    .app-root { min-height: 100vh; background: #09070f; overflow-x: hidden; position: relative; }
+    
+    /* Mantener proporciones SVG de los íconos Lucide */
+    i[data-lucide] {
+      display: inline-block;
+      width: inherit;
+      height: inherit;
+    }
+    i[data-lucide] svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes pulse-glow { 0%,100%{opacity:0.2;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.08)} }
+    @keyframes slide-up { from{opacity:0;transform:translateY(40px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes scroll-marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    @keyframes whatsapp-pulse { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+    
+    .anim-float { animation: float 4s ease-in-out infinite; }
+    .anim-float-delay { animation: float 4s ease-in-out 1s infinite; }
+    .anim-pulse { animation: pulse-glow 4s ease-in-out infinite; }
+    .anim-pulse-delay { animation: pulse-glow 4s ease-in-out 2s infinite; }
+    .anim-slide-up { animation: slide-up 0.8s ease-out forwards; }
+    .anim-delay-1 { animation-delay: 0.15s; }
+    .anim-delay-2 { animation-delay: 0.3s; }
+    .anim-delay-3 { animation-delay: 0.45s; }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #09070f 0%, #110d1a 100%);
+    }
+    
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 9999;
+      background: rgba(9, 7, 15, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      color: #cbd5e1;
+      transition: color 0.2s ease;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .nav-link:hover { color: white; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b35, #d81159, #00b4d8);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    
+    .btn-contacto {
+      background: linear-gradient(135deg, #ff6b35, #d81159, #00b4d8);
+      padding: 8px 22px;
+      border-radius: 9999px;
+      color: white;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(218, 17, 89, 0.2);
+    }
+    .btn-contacto:hover { 
+      transform: scale(1.05); 
+      box-shadow: 0 6px 20px rgba(0, 180, 216, 0.3);
+    }
+    
+    #mobile-menu {
+      background: rgba(9, 7, 15, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    
+    .service-card {
+      transition: all 0.4s cubic-bezier(0.175,0.885,0.32,1.275);
+    }
+    .service-card:hover { 
+      transform: translateY(-6px); 
+      background: rgba(255,255,255,0.04); 
+      border-color: rgba(0, 180, 216, 0.3); 
+    }
+    
+    .scroll-reveal { opacity: 0; transform: translateY(35px); transition: all 0.7s ease-out; }
+    .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    
+    .float-whatsapp {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 10000;
+      background-color: #25D366;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      animation: whatsapp-pulse 1.8s infinite;
+    }
+    .float-whatsapp:hover { transform: scale(1.12); background-color: #20b859; animation: none; }
+    @media (max-width: 640px) { .float-whatsapp { width: 52px; height: 52px; } }
+    
+    input:focus, textarea:focus { border-color: #00b4d8; box-shadow: 0 0 0 2px rgba(0,180,216,0.15); outline: none; }
+
+    /* Estilos para los logos de clientes */
+    #marquee-container {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    #marquee-container:hover {
+      animation-play-state: paused;
+    }
+    .client-logo {
+      transition: all 0.3s ease;
+    }
+    .client-logo:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 180, 216, 0.4);
+      box-shadow: 0 8px 25px rgba(0, 180, 216, 0.08);
+    }
+    .client-logo .logo-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+    }
+    .client-logo .logo-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-align: center;
+      color: #e5e7eb;
+      letter-spacing: 0.5px;
+    }
+    .client-logo .logo-category {
+      font-size: 0.65rem;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Estilos colapsables FAQ */
+    .faq-answer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: all 0.3s ease-out;
+      margin-top: 0;
+    }
+    .faq-answer.open {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 0.75rem;
+    }
+    .faq-chevron {
+      transition: transform 0.3s ease;
+    }
+    .faq-chevron.rotated {
+      transform: rotate(180deg);
+    }
+    .faq-question {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* ============================================================
+       BOTÓN Y ESTILOS DE TEMA CLARO / OSCURO
+       ============================================================ */
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .theme-toggle-btn:hover {
+      border-color: #00b4d8;
+      transform: scale(1.06);
+    }
+    
+    /* Reglas para alternar íconos Sol / Luna */
+    html.theme-light .theme-icon-sun {
+      display: inline-block !important;
+    }
+    html.theme-light .theme-icon-moon {
+      display: none !important;
+    }
+    html:not(.theme-light) .theme-icon-sun {
+      display: none !important;
+    }
+    html:not(.theme-light) .theme-icon-moon {
+      display: inline-block !important;
+    }
+
+    /* Transición suave entre temas */
+    body, .app-root, .navbar, .service-card, .client-logo, .faq-item, footer, #mobile-menu {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* ============================================================
+       MODO CLARO (THEME-LIGHT) STYLES
+       ============================================================ */
+    html.theme-light {
+      background: #f8fafc;
+      color-scheme: light;
+    }
+    html.theme-light body {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    html.theme-light .app-root {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    html.theme-light .gradient-bg {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e2e8f0 100%);
+    }
+    html.theme-light .navbar {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.04);
+    }
+    html.theme-light .nav-link {
+      color: #475569;
+    }
+    html.theme-light .nav-link:hover {
+      color: #0f172a;
+    }
+    html.theme-light #mobile-menu {
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    html.theme-light #mobile-menu a {
+      color: #334155;
+    }
+    html.theme-light #mobile-menu a:hover {
+      color: #00b4d8;
+    }
+    html.theme-light #mobile-menu-btn {
+      color: #0f172a;
+      background: rgba(0, 0, 0, 0.06);
+    }
+
+    /* Títulos y textos en modo claro */
+    html.theme-light h1 .text-white,
+    html.theme-light h2,
+    html.theme-light h3,
+    html.theme-light .text-white:not(.btn-contacto):not(.float-whatsapp *):not(button.text-white):not(.client-logo .logo-icon):not([class*="bg-gradient"] *):not(.badge-white-text) {
+      color: #0f172a;
+    }
+    html.theme-light h1 .drop-shadow-lg {
+      color: #0f172a;
+      text-shadow: none;
+    }
+    html.theme-light .contrast-text,
+    html.theme-light p.text-gray-300,
+    html.theme-light p.text-gray-400,
+    html.theme-light .text-gray-300:not(.btn-contacto *),
+    html.theme-light .text-gray-400 {
+      color: #475569;
+    }
+    html.theme-light .text-gray-200 {
+      color: #334155;
+    }
+    html.theme-light .text-gray-500 {
+      color: #64748b;
+    }
+
+    /* Glows del hero en modo claro */
+    html.theme-light #hero .bg-brand-pink\/20 {
+      background-color: rgba(216, 17, 89, 0.08);
+    }
+    html.theme-light #hero .bg-brand-cyan\/15 {
+      background-color: rgba(0, 180, 216, 0.08);
+    }
+    html.theme-light #hero .border-brand-pink\/20 {
+      border-color: rgba(216, 17, 89, 0.3);
+      background-color: rgba(216, 17, 89, 0.06);
+      color: #8f2d56;
+    }
+    html.theme-light #hero a.border-white\/20 {
+      border-color: #cbd5e1;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+    html.theme-light #hero a.border-white\/20:hover {
+      background: #ffffff;
+      border-color: #00b4d8;
+    }
+
+    /* Secciones, Cards y Contenedores en modo claro */
+    html.theme-light section.bg-black\/10,
+    html.theme-light .bg-black\/10 {
+      background-color: rgba(241, 245, 249, 0.6) !important;
+    }
+    html.theme-light .service-card {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    }
+    html.theme-light .service-card:hover {
+      background: #ffffff !important;
+      border-color: rgba(0, 180, 216, 0.5) !important;
+      box-shadow: 0 20px 35px -10px rgba(0, 180, 216, 0.15);
+    }
+    html.theme-light #experiencia .bg-white\/5,
+    html.theme-light #nosotros .bg-white\/5 {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    html.theme-light #nosotros .aspect-square {
+      background: linear-gradient(135deg, rgba(216, 17, 89, 0.04), rgba(0, 180, 216, 0.04)) !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+    html.theme-light #projects-grid > div {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    html.theme-light #projects-grid > div:hover {
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+    }
+    html.theme-light #load-more-btn {
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+      background: #ffffff !important;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    html.theme-light #load-more-btn:hover {
+      border-color: #00b4d8 !important;
+    }
+
+    /* Logos de Clientes en modo claro */
+    html.theme-light .client-logo {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+    }
+    html.theme-light .client-logo .logo-name {
+      color: #0f172a !important;
+    }
+    html.theme-light .client-logo .logo-category {
+      color: #64748b !important;
+    }
+
+    /* FAQ en modo claro */
+    html.theme-light .faq-item {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+    html.theme-light .faq-question {
+      color: #0f172a !important;
+    }
+    html.theme-light .faq-question:hover {
+      color: #00b4d8 !important;
+    }
+    html.theme-light .faq-answer div {
+      color: #475569 !important;
+    }
+
+    /* Formulario de Contacto en modo claro */
+    html.theme-light #contact-form input,
+    html.theme-light #contact-form textarea {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html.theme-light #contact-form input::placeholder,
+    html.theme-light #contact-form textarea::placeholder {
+      color: #94a3b8 !important;
+    }
+    html.theme-light #contacto label {
+      color: #475569 !important;
+    }
+    html.theme-light #contacto .font-medium.text-white {
+      color: #0f172a !important;
+    }
+    html.theme-light #contacto .bg-brand-orange\/10,
+    html.theme-light #contacto .bg-brand-cyan\/10,
+    html.theme-light #contacto .bg-brand-pink\/10 {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    /* Footer en modo claro */
+    html.theme-light footer {
+      background: #f1f5f9 !important;
+      border-top-color: rgba(0, 0, 0, 0.08) !important;
+    }
+    html.theme-light footer .text-gray-500 {
+      color: #64748b !important;
+    }
+    html.theme-light footer strong.text-gray-300 {
+      color: #1e293b !important;
+    }
+    html.theme-light footer .bg-white\/5 {
+      background: #ffffff !important;
+      border-color: rgba(0, 0, 0, 0.08) !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    html.theme-light footer .text-gray-400 {
+      color: #64748b !important;
+    }
+    html.theme-light footer .text-gray-400:hover {
+      color: #00b4d8 !important;
+    }
+
+    /* Controles de tema en modo claro */
+    html.theme-light .theme-toggle-btn {
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: rgba(0, 0, 0, 0.04);
+      color: #0f172a;
+    }
+    html.theme-light .theme-toggle-btn:hover {
+      border-color: #ff6b35;
+      background: rgba(0, 0, 0, 0.07);
+    }
+    html.theme-light .theme-mobile-divider {
+      border-color: rgba(0, 0, 0, 0.08) !important;
+    }
+    html.theme-light .theme-mobile-label {
+      color: #64748b !important;
+    }
+    html.theme-light #theme-toggle-mobile-btn {
+      background: rgba(0, 0, 0, 0.05) !important;
+      border-color: rgba(0, 0, 0, 0.1) !important;
+      color: #0f172a !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-root gradient-bg font-display text-gray-100">
+    
+    <nav class="navbar" aria-label="Navegación principal">
+      <div class="max-w-7xl mx-auto px-6 py-2 flex items-center justify-between">
+        <a href="#hero" class="flex items-center gap-3 group" aria-label="BrainTech Consulting - Inicio">
+          <img src="logo-bt-transparente.png" alt="BrainTech Logo" class="h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        </a>
+        
+        <div class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium">
+          <a href="#nosotros" class="nav-link">Nosotros</a>
+          <a href="#experiencia" class="nav-link">Experiencia</a>
+          <a href="#servicios" class="nav-link">Servicios Ágiles</a>
+          <a href="cursos.html" class="nav-link flex items-center gap-1.5 text-brand-orange hover:text-brand-orange font-semibold">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-orange"></i>
+            <span>Cursos</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-brand-orange/20 text-brand-orange border border-brand-orange/30">Nuevo</span>
+          </a>
+          <a href="#proyectos" class="nav-link">Casos de Éxito</a> 
+          <a href="#clientes" class="nav-link">Clientes</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contacto" class="btn-contacto">Contacto</a>
+          
+          <!-- Botón de cambio de tema Claro / Oscuro (Desktop) -->
+          <button id="theme-toggle-btn" type="button" class="theme-toggle-btn text-gray-300 hover:text-white" aria-label="Cambiar a modo claro" title="Cambiar tema (Claro / Oscuro)">
+            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon text-brand-cyan"></i>
+          </button>
+        </div>
+        
+        <div class="flex items-center gap-3 md:hidden">
+          <!-- Botón de tema rápido en barra superior móvil -->
+          <button id="theme-toggle-mobile-header-btn" type="button" onclick="toggleSiteTheme()" class="theme-toggle-btn text-gray-300 hover:text-white" aria-label="Cambiar a modo claro" title="Cambiar tema">
+            <i data-lucide="sun" class="w-4 h-4 theme-icon-sun hidden text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 theme-icon-moon text-brand-cyan"></i>
+          </button>
+          <button id="mobile-menu-btn" class="text-white bg-white/10 p-2 rounded-lg" aria-label="Menú móvil" aria-expanded="false">
+            <i data-lucide="menu" class="w-6 h-6" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div id="mobile-menu" class="hidden md:hidden px-6 pb-5 pt-2 flex flex-col gap-3">
+        <a href="#nosotros" class="hover:text-brand-cyan py-2 transition text-gray-200">Nosotros</a>
+        <a href="#experiencia" class="hover:text-brand-cyan py-2 transition text-gray-200">Experiencia</a>
+        <a href="#servicios" class="hover:text-brand-cyan py-2 transition text-gray-200">Servicios Ágiles</a>
+        <a href="cursos.html" class="hover:text-brand-orange py-2 transition text-brand-orange font-semibold flex items-center justify-between">
+          <span class="flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-orange"></i>
+            Cursos & Certificaciones
+          </span>
+          <span class="px-2 py-0.5 text-[10px] font-mono font-bold uppercase rounded-full bg-brand-orange/20 text-brand-orange border border-brand-orange/30">Nuevo</span>
+        </a>
+        <a href="#proyectos" class="hover:text-brand-cyan py-2 transition text-gray-200">Casos de Éxito</a>
+        <a href="#clientes" class="hover:text-brand-cyan py-2 transition text-gray-200">Clientes</a>
+        <a href="#faq" class="hover:text-brand-cyan py-2 transition text-gray-200" role="menuitem">FAQ</a>
+        <a href="#contacto" class="hover:text-brand-pink py-2 transition text-gray-200 font-semibold">Contacto</a>
+        
+        <!-- Toggle de tema dentro del menú móvil -->
+        <div class="pt-3 mt-1 border-t border-white/10 flex items-center justify-between theme-mobile-divider">
+          <span class="text-xs text-gray-400 theme-mobile-label">Tema del sitio:</span>
+          <button id="theme-toggle-mobile-btn" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border border-white/10 bg-white/5 text-gray-200 transition cursor-pointer">
+            <i data-lucide="sun" class="w-3.5 h-3.5 theme-icon-sun hidden text-amber-400"></i>
+            <i data-lucide="moon" class="w-3.5 h-3.5 theme-icon-moon text-brand-cyan"></i>
+            <span class="theme-mobile-text">Modo Claro</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header id="hero" class="relative min-h-screen flex items-center justify-center px-6 pt-24 pb-16 overflow-hidden">
+      <div class="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-brand-pink/20 blur-[100px] pointer-events-none anim-pulse" aria-hidden="true"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full bg-brand-cyan/15 blur-[120px] pointer-events-none anim-pulse-delay" aria-hidden="true"></div>
+
+      <div class="relative z-10 text-center max-w-5xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-brand-pink/20 bg-brand-pink/5 text-xs font-mono text-brand-cyan mb-8 backdrop-blur-sm anim-slide-up">
+          <span class="w-2 h-2 rounded-full bg-brand-orange animate-pulse" aria-hidden="true"></span>
+          <span>Transformación Digital & Consultoría TI</span>
+        </div>
+        <h1 class="text-6xl sm:text-7xl lg:text-8xl font-black leading-[1.05] tracking-tighter mb-6 anim-slide-up anim-delay-1">
+          <span class="bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan bg-clip-text text-transparent">BrainTech</span><br>
+          <span class="text-white drop-shadow-lg">Consulting</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto mb-10 anim-slide-up anim-delay-2 leading-relaxed">
+          Innovación tecnológica con visión estratégica. Impulsamos la transformación digital de tu empresa con soluciones a medida.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-5 justify-center anim-slide-up anim-delay-3">
+          <a href="#servicios" class="px-8 py-4 rounded-full bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan font-semibold hover:scale-105 transition-transform duration-300 shadow-xl text-white">Nuestros Servicios</a>
+          <a href="#contacto" class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/5 transition-all font-semibold backdrop-blur-sm text-white">Hablemos →</a>
+        </div>
+      </div>
+    </header>
+
+    <section id="nosotros" class="py-24 px-6 relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="scroll-reveal grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase border-l-2 border-brand-orange pl-3" aria-hidden="true">// Nosotros</span>
+            <h2 id="nosotros-title" class="text-3xl sm:text-5xl font-extrabold mt-4 mb-6 leading-tight text-balance">Expertos en <span class="text-brand-pink">Agilidad</span> y <span class="text-brand-cyan">Transformación Digital</span></h2>
+            <p class="text-gray-400 leading-relaxed text-base sm:text-lg mb-8 contrast-text">
+              En <strong>BrainTech Consulting</strong> somos especialistas en <strong>implementación de agilidad</strong> a nivel organizacional, <strong>capacitación en metodologías ágiles</strong> (Scrum, SAFe, Kanban) y <strong>reclutamiento de perfiles TI</strong> con mentalidad ágil. Ayudamos a empresas a acelerar su <strong>transformación digital</strong> mediante <strong>desarrollo de software ágil</strong> y equipos de alto rendimiento.
+            </p>
+            <div class="flex gap-6 sm:gap-8 mt-6">
+              <div class="text-center" itemprop="numberOfEmployees"><div class="text-3xl sm:text-4xl font-black text-brand-orange" data-counter="150">0</div><div class="text-xs text-gray-500 mt-1 font-mono">Proyectos Ágiles</div></div>
+              <div class="text-center"><div class="text-3xl sm:text-4xl font-black text-brand-cyan" data-counter="50">0</div><div class="text-xs text-gray-500 mt-1 font-mono">Empresas Transformadas</div></div>
+              <div class="text-center"><div class="text-3xl sm:text-4xl font-black text-brand-pink" data-counter="12">0</div><div class="text-xs text-gray-500 mt-1 font-mono">Años de Experiencia</div></div>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="w-full aspect-square rounded-3xl bg-gradient-to-br from-brand-pink/5 to-brand-cyan/5 border border-white/5 p-8 flex flex-col justify-center items-center gap-6 backdrop-blur-sm">
+              <div class="grid grid-cols-2 gap-5 w-full max-w-xs">
+                <div class="bg-white/5 rounded-2xl p-5 text-center border border-white/5 anim-float"><i data-lucide="brain" class="w-8 h-8 mx-auto text-brand-orange mb-2"></i><span class="text-xs text-gray-300 font-medium">Innovación</span></div>
+                <div class="bg-white/5 rounded-2xl p-5 text-center border border-white/5 anim-float-delay"><i data-lucide="zap" class="w-8 h-8 mx-auto text-brand-cyan mb-2"></i><span class="text-xs text-gray-300 font-medium">Agilidad</span></div>
+                <div class="bg-white/5 rounded-2xl p-5 text-center border border-white/5 anim-float-delay"><i data-lucide="shield" class="w-8 h-8 mx-auto text-brand-pink mb-2"></i><span class="text-xs text-gray-300 font-medium">Confianza</span></div>
+                <div class="bg-white/5 rounded-2xl p-5 text-center border border-white/5 anim-float"><i data-lucide="target" class="w-8 h-8 mx-auto text-brand-cyan mb-2"></i><span class="text-xs text-gray-300 font-medium">Resultados</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <section id="experiencia" class="py-16 sm:py-24 px-4 sm:px-6 relative bg-black/10" aria-labelledby="experiencia-title">
+      <div class="max-w-6xl mx-auto">
+        <div class="scroll-reveal text-center mb-12 sm:mb-16">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase" aria-hidden="true">// Experiencia</span>
+          <h2 id="experiencia-title" class="text-3xl sm:text-5xl font-extrabold mt-3 text-balance">Trayectoria que <span class="text-brand-pink">respalda</span> nuestra <span class="text-brand-cyan">agilidad</span></h2>
+          <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base contrast-text">Más de una década implementando <strong>metodologías ágiles</strong> y formando equipos de alto rendimiento.</p>
+        </div>
+        <div class="scroll-reveal grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div class="bg-white/5 border border-white/5 rounded-2xl p-5 sm:p-6 text-center"><i data-lucide="briefcase" class="w-10 h-10 mx-auto text-brand-orange mb-4" aria-hidden="true"></i><div class="text-3xl font-black text-white mb-1" data-counter="12">0</div><div class="text-gray-400 text-xs sm:text-sm">Años en el mercado</div></div>
+          <div class="bg-white/5 border border-white/5 rounded-2xl p-5 sm:p-6 text-center"><i data-lucide="users" class="w-10 h-10 mx-auto text-brand-cyan mb-4" aria-hidden="true"></i><div class="text-3xl font-black text-white mb-1" data-counter="1000">0</div><div class="text-gray-400 text-xs sm:text-sm">Profesionales capacitados</div></div>
+          <div class="bg-white/5 border border-white/5 rounded-2xl p-5 sm:p-6 text-center"><i data-lucide="git-branch" class="w-10 h-10 mx-auto text-brand-pink mb-4" aria-hidden="true"></i><div class="text-3xl font-black text-white mb-1" data-counter="40">0</div><div class="text-gray-400 text-xs sm:text-sm">Equipos ágiles formados</div></div>
+          <div class="bg-white/5 border border-white/5 rounded-2xl p-5 sm:p-6 text-center"><i data-lucide="award" class="w-10 h-10 mx-auto text-brand-cyan mb-4" aria-hidden="true"></i><div class="text-3xl font-black text-white mb-1" data-counter="98">0</div><div class="text-gray-400 text-xs sm:text-sm">Satisfacción del cliente</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="py-24 px-6 relative" aria-labelledby="servicios-title" itemscope itemtype="https://schema.org/Service">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="scroll-reveal text-center mb-16">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase" aria-hidden="true">// Servicios</span>
+          <h2 id="servicios-title" class="text-3xl sm:text-5xl font-extrabold mt-3">Soluciones <span class="text-brand-orange">Ágiles</span> para tu <span class="text-brand-cyan">Transformación</span></h2>
+          <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base">Desde <strong>implementación de agilidad</strong> hasta <strong>reclutamiento de perfiles TI</strong> con mentalidad ágil. Te acompañamos en cada paso.</p>
+        </div>
+
+        <div class="scroll-reveal grid sm:grid-cols-2 gap-6 sm:gap-8">
+          
+          <!-- Servicio 1: Consultoría Ágil -->
+          <div class="service-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between" itemscope itemprop="hasOfferCatalog" itemtype="https://schema.org/OfferCatalog">
+            <div>
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand-orange to-brand-pink flex items-center justify-center mb-6 shadow-lg shadow-brand-pink/20">
+                <i data-lucide="compass" class="w-7 h-7 sm:w-8 sm:h-8 text-white"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-3 text-white" itemprop="name">Consultoría Ágil</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4" itemprop="description">
+                Diagnosticamos, diseñamos y ejecutamos la <strong>transformación ágil</strong> de tu organización. Identificamos áreas de mejora y acompañamos la implementación de principios ágiles en todos los niveles operativos y ejecutivos.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-xs bg-brand-cyan/10 text-brand-cyan px-3 py-1 rounded-full font-mono">Scrum</span>
+                <span class="text-xs bg-brand-pink/10 text-brand-pink px-3 py-1 rounded-full font-mono">SAFe</span>
+                <span class="text-xs bg-brand-orange/10 text-brand-orange px-3 py-1 rounded-full font-mono">Kanban</span>
+              </div>
+            </div>
+            <div>
+              <a href="#contacto" class="inline-flex items-center gap-1 text-sm font-medium text-brand-cyan hover:text-brand-pink transition-colors duration-300">
+                Solicitar información →
+              </a>
+            </div>
+          </div>
+
+          <!-- Servicio 2: Capacitación Ágil -->
+          <div class="service-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand-pink to-brand-purple flex items-center justify-center mb-6 shadow-lg shadow-brand-purple/20">
+                <i data-lucide="graduation-cap" class="w-7 h-7 sm:w-8 sm:h-8 text-white"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-3 text-white">Capacitación Ágil</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Programas de formación diseñados a medida. Capacitamos a equipos, líderes y ejecutivos en prácticas ágiles (Scrum, SAFe, Kanban, XP), fomentando una cultura de colaboración, adaptabilidad y mejora continua.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-xs bg-brand-cyan/10 text-brand-cyan px-3 py-1 rounded-full font-mono">Workshops</span>
+                <span class="text-xs bg-brand-pink/10 text-brand-pink px-3 py-1 rounded-full font-mono">Bootcamps</span>
+                <span class="text-xs bg-brand-orange/10 text-brand-orange px-3 py-1 rounded-full font-mono">Certificaciones</span>
+              </div>
+            </div>
+            <div>
+              <a href="#contacto" class="inline-flex items-center gap-1 text-sm font-medium text-brand-cyan hover:text-brand-pink transition-colors duration-300">
+                Solicitar información →
+              </a>
+            </div>
+          </div>
+
+          <!-- Servicio 3: Desarrollo Ágil -->
+          <div class="service-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center mb-6 shadow-lg shadow-brand-cyan/20">
+                <i data-lucide="code-2" class="w-7 h-7 sm:w-8 sm:h-8 text-white"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-3 text-white">Desarrollo Ágil</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Creamos <strong>software de calidad</strong> mediante entregas iterativas e incrementales. Aplicamos TDD, integración continua, pair programming y revisiones de código para garantizar soluciones robustas y escalables.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-xs bg-brand-cyan/10 text-brand-cyan px-3 py-1 rounded-full font-mono">TDD</span>
+                <span class="text-xs bg-brand-pink/10 text-brand-pink px-3 py-1 rounded-full font-mono">CI/CD</span>
+                <span class="text-xs bg-brand-orange/10 text-brand-orange px-3 py-1 rounded-full font-mono">Pair Programming</span>
+              </div>
+            </div>
+            <div>
+              <a href="#contacto" class="inline-flex items-center gap-1 text-sm font-medium text-brand-cyan hover:text-brand-pink transition-colors duration-300">
+                Solicitar información →
+              </a>
+            </div>
+          </div>
+
+          <!-- Servicio 4: Reclutamiento TI Ágil -->
+          <div class="service-card bg-gradient-to-br from-white/5 to-white/0 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand-cyan to-brand-orange flex items-center justify-center mb-6 shadow-lg shadow-brand-orange/20">
+                <i data-lucide="user-plus" class="w-7 h-7 sm:w-8 sm:h-8 text-white"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-bold mb-3 text-white">Reclutamiento TI Ágil</h3>
+              <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                Encontramos los mejores talentos para tus equipos de <strong>desarrollo y transformación digital</strong>. Evaluamos habilidades técnicas, capacidad de colaboración y adaptación al cambio mediante pruebas y dinámicas por competencias.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-xs bg-brand-cyan/10 text-brand-cyan px-3 py-1 rounded-full font-mono">Staff Augmentation</span>
+                <span class="text-xs bg-brand-pink/10 text-brand-pink px-3 py-1 rounded-full font-mono">Hunting</span>
+                <span class="text-xs bg-brand-orange/10 text-brand-orange px-3 py-1 rounded-full font-mono">Outsourcing</span>
+              </div>
+            </div>
+            <div>
+              <a href="#contacto" class="inline-flex items-center gap-1 text-sm font-medium text-brand-cyan hover:text-brand-pink transition-colors duration-300">
+                Solicitar información →
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="proyectos" class="py-24 px-6 relative bg-black/10">
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="scroll-reveal text-center mb-12">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase" aria-hidden="true">// Casos de Éxito</span>
+          <h2 id="proyectos-title" class="text-3xl sm:text-5xl font-extrabold mt-3 text-balance">Transformaciones <span class="text-brand-cyan">Ágiles</span> que <span class="text-brand-pink">impactan</span></h2>
+          <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base contrast-text">Conoce cómo hemos implementado <strong>agilidad</strong> en empresas de diversos sectores, formado equipos y acelerado su <strong>transformación digital</strong>.</p>
+        </div>
+        
+        <div class="scroll-reveal grid sm:grid-cols-2 lg:grid-cols-3 gap-7" id="projects-grid">
+          
+          <div class="rounded-2xl border border-white/5 bg-white/5 overflow-hidden hover:border-brand-pink/30 transition duration-300">
+            <div class="h-48 bg-gradient-to-br from-brand-pink/10 to-brand-purple/5 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-16 h-16 text-brand-pink/50"></i>
+            </div>
+            <div class="p-6">
+              <span class="text-brand-pink font-mono text-xs uppercase tracking-wider">Zurich Insurance</span>
+              <h3 class="font-bold text-xl mt-1 mb-2 text-white">Transformación & Roadmap Ágil</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Estrategia de adopción ágil a 9 meses para la optimización de procesos internos y alineación de equipos clave.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/5 bg-white/5 overflow-hidden hover:border-brand-cyan/30 transition duration-300">
+            <div class="h-48 bg-gradient-to-br from-brand-purple/10 to-brand-cyan/10 flex items-center justify-center">
+              <i data-lucide="message-square" class="w-16 h-16 text-brand-cyan/50"></i>
+            </div>
+            <div class="p-6">
+              <span class="text-brand-cyan font-mono text-xs uppercase tracking-wider">Banco Estado Corredora de Seguros</span>
+              <h3 class="font-bold text-xl mt-1 mb-2 text-white">Omnicanalidad Conversacional</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Integración de WhatsApp Business API con Salesforce para acelerar el flujo de atención y gestión comercial.</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/5 bg-white/5 overflow-hidden hover:border-brand-orange/30 transition duration-300">
+            <div class="h-48 bg-gradient-to-br from-brand-orange/10 to-brand-pink/5 flex items-center justify-center">
+              <i data-lucide="trending-up" class="w-16 h-16 text-brand-orange/50"></i>
+            </div>
+            <div class="p-6">
+              <span class="text-brand-orange font-mono text-xs uppercase tracking-wider">Estudio Seguro</span>
+              <h3 class="font-bold text-xl mt-1 mb-2 text-white">Eficiencia en Recaudación</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Optimización del ciclo de cobro y renovación de pólizas para garantizar la sostenibilidad operativa de productos.</p>
+            </div>
+          </div>
+
+          <div class="more-projects hidden rounded-2xl border border-white/5 bg-white/5 overflow-hidden hover:border-brand-cyan/30 transition duration-300">
+            <div class="h-48 bg-gradient-to-br from-brand-cyan/10 to-brand-orange/10 flex items-center justify-center">
+              <i data-lucide="truck" class="w-16 h-16 text-brand-cyan/50"></i>
+            </div>
+            <div class="p-6">
+              <span class="text-brand-cyan font-mono text-xs uppercase tracking-wider">FleetMaster.cl</span>
+              <h3 class="font-bold text-xl mt-1 mb-2 text-white">Gestión Inteligente de Flotas</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Desarrollo de plataforma SaaS para la administración, rastreo y optimización operativa de flotas de vehículos.</p>
+            </div>
+          </div>
+
+          <div class="more-projects hidden rounded-2xl border border-white/5 bg-white/5 overflow-hidden hover:border-brand-pink/30 transition duration-300">
+            <div class="h-48 bg-gradient-to-br from-brand-pink/10 to-brand-purple/10 flex items-center justify-center">
+              <i data-lucide="user-check" class="w-16 h-16 text-brand-pink/50"></i>
+            </div>
+            <div class="p-6">
+              <span class="text-brand-pink font-mono text-xs uppercase tracking-wider">4Axis</span>
+              <h3 class="font-bold text-xl mt-1 mb-2 text-white">Reclutamiento TI Especializado</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Optimización y aceleración del proceso de atracción de talento técnico de alto perfil profesional.</p>
+            </div>
+          </div>
+
+          <div class="more-projects hidden rounded-2xl border border-white/5 bg-white/5 overflow-hidden hover:border-brand-orange/30 transition duration-300">
+            <div class="h-48 bg-gradient-to-br from-brand-orange/10 to-brand-cyan/10 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-16 h-16 text-brand-orange/50"></i>
+            </div>
+            <div class="p-6">
+              <span class="text-brand-orange font-mono text-xs uppercase tracking-wider">USACH</span>
+              <h3 class="font-bold text-xl mt-1 mb-2 text-white">Plataforma Facultad de Medicina</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Diseño y desarrollo de solución web integral para la gestión académica y comunicación de la facultad.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-12">
+          <button id="load-more-btn" onclick="toggleMoreProjects()" class="px-8 py-3.5 rounded-full border border-white/20 hover:border-brand-cyan/50 hover:bg-white/5 transition-all font-semibold text-white inline-flex items-center gap-2 backdrop-blur-sm">
+            <span>Cargar más casos</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-brand-cyan" id="load-more-icon"></i>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="clientes" class="py-24 px-6 relative">
+      <div class="max-w-6xl mx-auto">
+        <div class="scroll-reveal text-center mb-14">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase" aria-hidden="true">// Clientes</span>
+          <h2 class="text-4xl sm:text-5xl font-extrabold mt-3">Confían en <span class="text-brand-orange">nosotros</span></h2>
+          <p class="text-gray-400 mt-3 max-w-2xl mx-auto">Empresas líderes que han confiado en nuestra <strong>consultoría ágil</strong> y <strong>transformación digital</strong>.</p>
+        </div>
+        <div class="scroll-reveal overflow-hidden">
+          <div id="marquee-container" class="flex gap-6 w-max" style="animation: scroll-marquee 30s linear infinite;">
+            
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #002B5C;"><span>D</span></div>
+              <span class="logo-name">DUOC UC</span>
+              <span class="logo-category">Educación</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #E31B23;"><span>A</span></div>
+              <span class="logo-name">AFC CHILE</span>
+              <span class="logo-category">Finanzas</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #004B87;"><span>D</span></div>
+              <span class="logo-name">DERCO</span>
+              <span class="logo-category">Automotriz</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #0090D0;"><span>K</span></div>
+              <span class="logo-name">KEYONE</span>
+              <span class="logo-category">Tecnología</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #F15A24;"><span>V</span></div>
+              <span class="logo-name">VALOR ÚNICO</span>
+              <span class="logo-category">Servicios</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #E31B23;"><span>F</span></div>
+              <span class="logo-name">FALABELLA</span>
+              <span class="logo-category">Retail</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #00A3E0;"><span>T</span></div>
+              <span class="logo-name">TSOFT</span>
+              <span class="logo-category">Software</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #F15A24;"><span>A</span></div>
+              <span class="logo-name">ABCDIN</span>
+              <span class="logo-category">Retail</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #0099CC;"><span>4</span></div>
+              <span class="logo-name">4AXIS</span>
+              <span class="logo-category">Consultoría</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #004B87;"><span>Z</span></div>
+              <span class="logo-name">ZÚRICH</span>
+              <span class="logo-category">Seguros</span>
+            </div>
+
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #002B5C;"><span>D</span></div>
+              <span class="logo-name">DUOC UC</span>
+              <span class="logo-category">Educación</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #E31B23;"><span>A</span></div>
+              <span class="logo-name">AFC CHILE</span>
+              <span class="logo-category">Finanzas</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #004B87;"><span>D</span></div>
+              <span class="logo-name">DERCO</span>
+              <span class="logo-category">Automotriz</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #0090D0;"><span>K</span></div>
+              <span class="logo-name">KEYONE</span>
+              <span class="logo-category">Tecnología</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #F15A24;"><span>V</span></div>
+              <span class="logo-name">VALOR ÚNICO</span>
+              <span class="logo-category">Servicios</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #E31B23;"><span>F</span></div>
+              <span class="logo-name">FALABELLA</span>
+              <span class="logo-category">Retail</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #00A3E0;"><span>T</span></div>
+              <span class="logo-name">TSOFT</span>
+              <span class="logo-category">Software</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #F15A24;"><span>A</span></div>
+              <span class="logo-name">ABCDIN</span>
+              <span class="logo-category">Retail</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #0099CC;"><span>4</span></div>
+              <span class="logo-name">4AXIS</span>
+              <span class="logo-category">Consultoría</span>
+            </div>
+            <div class="client-logo bg-gradient-to-br from-white/5 to-white/0 border border-white/5 rounded-2xl p-5 flex flex-col items-center justify-center h-36 w-48 flex-shrink-0">
+              <div class="logo-icon" style="background: #004B87;"><span>Z</span></div>
+              <span class="logo-name">ZÚRICH</span>
+              <span class="logo-category">Seguros</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 relative bg-black/10" aria-labelledby="faq-title" itemscope itemtype="https://schema.org/FAQPage">
+      <div class="max-w-4xl mx-auto">
+        <div class="scroll-reveal text-center mb-12 sm:mb-16">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase" aria-hidden="true">// FAQ</span>
+          <h2 id="faq-title" class="text-3xl sm:text-5xl font-extrabold mt-3 text-balance">Preguntas <span class="text-brand-pink">Frecuentes</span> sobre <span class="text-brand-cyan">Agilidad</span></h2>
+          <p class="text-gray-400 mt-3 text-sm sm:text-base contrast-text">Resolvemos las dudas más comunes sobre <strong>implementación de agilidad</strong>, <strong>capacitación</strong> y <strong>reclutamiento de perfiles TI</strong>.</p>
+        </div>
+
+        <div class="scroll-reveal space-y-4">
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <div class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors" onclick="toggleFAQ(this)">
+              <span itemprop="name">¿Qué es la implementación de agilidad y cómo ayuda a mi empresa?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4" aria-hidden="true"></i>
+            </div>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div itemprop="text" class="text-gray-400 text-sm leading-relaxed">
+                La <strong>implementación de agilidad</strong> consiste en adoptar metodologías ágiles (Scrum, SAFe, Kanban) para mejorar la respuesta, colaboración y entrega de valor. Ayuda a reducir tiempos, aumentar calidad y alinear equipos con los objetivos del negocio.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <div class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors" onclick="toggleFAQ(this)">
+              <span itemprop="name">¿Qué incluye la capacitación en metodologías ágiles?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4" aria-hidden="true"></i>
+            </div>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div itemprop="text" class="text-gray-400 text-sm leading-relaxed">
+                Nuestra <strong>capacitación ágil</strong> incluye workshops teórico-prácticos, simulaciones, ejercicios en equipo y certificaciones en <strong>Scrum, SAFe, Kanban y XP</strong>. Adaptamos los contenidos a tu nivel de experiencia y objetivos.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <div class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors" onclick="toggleFAQ(this)">
+              <span itemprop="name">¿Cómo seleccionan perfiles TI con mentalidad ágil?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4" aria-hidden="true"></i>
+            </div>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div itemprop="text" class="text-gray-400 text-sm leading-relaxed">
+                Realizamos un <strong>reclutamiento de perfiles TI</strong> con enfoque ágil. Evaluamos habilidades técnicas, capacidad de colaboración, adaptación al cambio y comunicación. Usamos dinámicas de grupo, entrevistas por competencias y pruebas técnicas.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <div class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors" onclick="toggleFAQ(this)">
+              <span itemprop="name">¿Qué beneficios tiene el desarrollo de software ágil?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4" aria-hidden="true"></i>
+            </div>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div itemprop="text" class="text-gray-400 text-sm leading-relaxed">
+                El <strong>desarrollo de software ágil</strong> permite entregar valor de manera iterativa, adaptarse rápido a los cambios, reducir riesgos, mejorar calidad y aumentar la satisfacción del cliente. Usamos prácticas como TDD, integración continua y pair programming.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item bg-white/5 border border-white/10 rounded-xl p-4 sm:p-5" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+            <div class="faq-question flex items-center justify-between text-base sm:text-lg font-semibold text-white hover:text-brand-cyan transition-colors" onclick="toggleFAQ(this)">
+              <span itemprop="name">¿Cuánto tiempo toma implementar agilidad en una organización?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-brand-cyan flex-shrink-0 ml-4" aria-hidden="true"></i>
+            </div>
+            <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+              <div itemprop="text" class="text-gray-400 text-sm leading-relaxed">
+                La <strong>implementación de agilidad</strong> es un proceso gradual. En 3 a 6 meses se ven mejoras significativas en colaboración y entrega. Nuestro acompañamiento asegura que los cambios se sostengan en el tiempo.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA después de FAQ -->
+        <div class="text-center mt-10 scroll-reveal">
+          <a href="#contacto" class="inline-block px-8 py-4 rounded-full bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan text-white font-semibold hover:scale-105 transition-transform duration-300 shadow-lg">
+            ¿Más preguntas? Escríbenos
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="py-24 px-6 relative">
+      <div class="max-w-5xl mx-auto relative z-10">
+        <div class="scroll-reveal text-center mb-12 sm:mb-16">
+          <span class="font-mono text-brand-cyan text-sm tracking-widest uppercase" aria-hidden="true">// Contacto</span>
+          <h2 id="contacto-title" class="text-3xl sm:text-5xl font-extrabold mt-3 text-balance">¿Listo para <span class="text-brand-pink">transformar</span> tu empresa con <span class="text-brand-cyan">agilidad</span>?</h2>
+          <p class="text-gray-400 mt-3 max-w-2xl mx-auto text-sm sm:text-base contrast-text">Cuéntanos tu proyecto y te ayudaremos a implementar <strong>metodologías ágiles</strong>, <strong>capacitar</strong> a tu equipo o <strong>reclutar</strong> los mejores perfiles TI.</p>
+        </div>
+        <div class="scroll-reveal grid md:grid-cols-2 gap-10">
+          <form id="contact-form" action="enviar-contacto.php" method="POST" class="space-y-5">
+            <div><label class="text-sm text-gray-400 mb-1 block">Nombre completo *</label><input type="text" name="name" id="name" required placeholder="Tu nombre" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 transition"></div>
+            <div><label class="text-sm text-gray-400 mb-1 block">Correo electrónico *</label><input type="email" name="email" id="email" required placeholder="tu@empresa.com" class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 transition"></div>
+            <div><label class="text-sm text-gray-400 mb-1 block">Mensaje *</label><textarea name="message" id="message" rows="4" required placeholder="Cuéntanos sobre tu proyecto..." class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3 text-white placeholder-gray-500 transition resize-none"></textarea></div>
+            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-brand-orange via-brand-pink to-brand-cyan font-bold hover:shadow-xl hover:scale-[1.02] transition-all duration-200 text-white">Enviar Mensaje</button>
+            <div id="form-success" class="hidden text-center py-3 px-4 rounded-xl bg-brand-cyan/20 border border-brand-cyan/40 text-brand-cyan text-sm font-medium">✓ Mensaje enviado. ¡Te contactaremos pronto!</div>
+            <div id="form-error" class="hidden text-center py-3 px-4 rounded-xl bg-red-500/20 border border-red-500/40 text-red-400 text-sm font-medium"></div>
+          </form>
+          <div class="space-y-7 flex flex-col justify-center">
+            <div class="flex items-start gap-5"><div class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5 text-brand-orange"></i></div><div><div class="text-sm text-gray-400">Email</div><div class="font-medium text-white">contacto@braintech.lat</div></div></div>
+            <div class="flex items-start gap-5"><div class="w-12 h-12 rounded-xl bg-brand-cyan/10 flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5 text-brand-cyan"></i></div><div><div class="text-sm text-gray-400">Teléfono</div><div class="font-medium text-white">+56 (9) 3904-2370</div></div></div>
+            <div class="flex items-start gap-5"><div class="w-12 h-12 rounded-xl bg-brand-pink/10 flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5 text-brand-pink"></i></div><div><div class="text-sm text-gray-400">Oficina</div><div class="font-medium text-white">Santiago, Chile</div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <!-- ===== FOOTER ===== -->
+    <footer class="relative border-t border-white/5 py-8 sm:py-10 px-4 sm:px-6 bg-black/20 overflow-hidden" role="contentinfo">
+      <div class="max-w-6xl mx-auto relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm text-gray-500">
+        <div class="flex items-center gap-3">
+          <img src="logo-bt-transparente.png" alt="BrainTech Consulting" class="h-8 w-auto object-contain opacity-60">
+          <span>© 2026 BrainTech Consulting — <strong class="text-gray-300">Agilidad</strong> y <strong class="text-gray-300">Transformación Digital</strong></span>
+        </div>
+        
+        <!-- Footer con CTA "¿Hablamos?", Cursos + Redes Sociales -->
+        <div class="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
+          <a href="cursos.html" class="text-sm font-medium text-brand-orange hover:text-brand-pink transition-colors duration-300 border border-brand-orange/30 px-3.5 py-1.5 rounded-full hover:bg-brand-orange/10 flex items-center gap-1.5">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-brand-orange"></i>
+            Cursos TI
+          </a>
+          <a href="#contacto" class="text-sm font-medium text-brand-cyan hover:text-brand-pink transition-colors duration-300 border border-brand-cyan/30 px-4 py-1.5 rounded-full hover:bg-brand-cyan/10">
+            ¿Hablamos?
+          </a>
+          <span class="text-xs text-gray-600">|</span>
+          <span class="text-xs text-gray-600 font-medium uppercase tracking-wider">Síguenos</span>
+          
+          <div class="flex items-center gap-3 bg-white/5 px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
+            <!-- LinkedIn -->
+            <a href="#" class="w-5 h-5 text-gray-400 hover:text-brand-cyan transition-all duration-300 hover:scale-110 flex items-center justify-center" aria-label="LinkedIn" title="LinkedIn">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.72a1.48 1.48 0 1 0 0 2.96 1.48 1.48 0 0 0 0-2.96z"/></svg>
+            </a>
+            <!-- Twitter / X -->
+            <a href="#" class="w-5 h-5 text-gray-400 hover:text-brand-pink transition-all duration-300 hover:scale-110 flex items-center justify-center" aria-label="Twitter" title="Twitter">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" class="w-5 h-5 text-gray-400 hover:text-blue-500 transition-all duration-300 hover:scale-110 flex items-center justify-center" aria-label="Facebook" title="Facebook">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H7.5v-3H10V9.5C10 7.01 11.49 5.65 13.75 5.65c1.08 0 2.21.19 2.21.19v2.43h-1.25c-1.23 0-1.61.77-1.61 1.56V12h2.74l-.44 3h-2.3v6.8c4.56-.93 8-4.96 8-9.8z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="w-5 h-5 text-gray-400 hover:text-purple-500 transition-all duration-300 hover:scale-110 flex items-center justify-center" aria-label="Instagram" title="Instagram">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="w-5 h-5 text-gray-400 hover:text-red-600 transition-all duration-300 hover:scale-110 flex items-center justify-center" aria-label="YouTube" title="YouTube">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <!-- GitHub -->
+            <a href="#" class="w-5 h-5 text-gray-400 hover:text-white transition-all duration-300 hover:scale-110 flex items-center justify-center" aria-label="GitHub" title="GitHub">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    <a href="https://wa.me/56939042370?text=Hola%21%20Me%20interesa%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20BrainTech%20Consulting." class="float-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 fill-current text-white" viewBox="0 0 24 24">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+      initSiteTheme();
+    });
+
+    // ===== SISTEMA DE TEMA CLARO / OSCURO =====
+    function getSiteTheme() {
+      return localStorage.getItem('bt_theme') || 'dark';
+    }
+
+    function applySiteTheme(theme) {
+      const isLight = theme === 'light';
+      if (isLight) {
+        document.documentElement.classList.add('theme-light');
+        document.documentElement.classList.remove('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#f8fafc');
+      } else {
+        document.documentElement.classList.remove('theme-light');
+        document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#09070f');
+      }
+      
+      document.querySelectorAll('.theme-mobile-text').forEach(el => {
+        el.textContent = isLight ? 'Modo Oscuro' : 'Modo Claro';
+      });
+      document.querySelectorAll('#theme-toggle-btn, #theme-toggle-mobile-header-btn').forEach(btn => {
+        btn.setAttribute('title', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+        btn.setAttribute('aria-label', isLight ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+      });
+    }
+
+    window.toggleSiteTheme = function() {
+      const current = document.documentElement.classList.contains('theme-light') ? 'light' : 'dark';
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem('bt_theme', next);
+      applySiteTheme(next);
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    };
+
+    function initSiteTheme() {
+      const current = getSiteTheme();
+      applySiteTheme(current);
+      
+      const desktopBtn = document.getElementById('theme-toggle-btn');
+      if (desktopBtn) desktopBtn.addEventListener('click', window.toggleSiteTheme);
+      
+      const mobileBtn = document.getElementById('theme-toggle-mobile-btn');
+      if (mobileBtn) mobileBtn.addEventListener('click', window.toggleSiteTheme);
+    }
+
+     // ===== FAQ TOGGLE =====
+    window.toggleFAQ = function(element) {
+      const answer = element.nextElementSibling;
+      const chevron = element.querySelector('.faq-chevron');
+      const isOpen = answer.classList.contains('open');
+      document.querySelectorAll('.faq-answer').forEach(el => {
+        if (el !== answer) {
+          el.classList.remove('open');
+          el.previousElementSibling.querySelector('.faq-chevron')?.classList.remove('rotated');
+        }
+      });
+      if (isOpen) {
+        answer.classList.remove('open');
+        chevron?.classList.remove('rotated');
+      } else {
+        answer.classList.add('open');
+        chevron?.classList.add('rotated');
+      }
+    };
+
+    function animateCounter(el, target) {
+      let current = 0;
+      const steps = 35;
+      const increment = target / steps;
+      let count = 0;
+      const interval = setInterval(() => {
+        count++;
+        current += increment;
+        if (count >= steps) {
+          el.textContent = target + (target > 99 ? '+' : '');
+          clearInterval(interval);
+        } else {
+          el.textContent = Math.floor(current);
+        }
+      }, 45);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.animated) {
+          entry.target.dataset.animated = 'true';
+          const target = parseInt(entry.target.getAttribute('data-counter'), 10);
+          if (!isNaN(target)) animateCounter(entry.target, target);
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('[data-counter]').forEach(el => counterObserver.observe(el));
+
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if(menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+
+    function toggleMoreProjects() {
+      const hiddenProjects = document.querySelectorAll('.more-projects');
+      const btnText = document.querySelector('#load-more-btn span');
+      const btnIcon = document.getElementById('load-more-icon');
+      
+      hiddenProjects.forEach(proj => {
+        proj.classList.toggle('hidden');
+      });
+
+      if (hiddenProjects[0].classList.contains('hidden')) {
+        btnText.textContent = 'Cargar más casos';
+        btnIcon.setAttribute('data-lucide', 'chevron-down');
+      } else {
+        btnText.textContent = 'Mostrar menos';
+        btnIcon.setAttribute('data-lucide', 'chevron-up');
+      }
+      
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    }
+
+    // ===== ENVÍO AJAX DEL FORMULARIO DE CONTACTO =====
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        const successBox = document.getElementById('form-success');
+        const errorBox = document.getElementById('form-error');
+
+        successBox.classList.add('hidden');
+        errorBox.classList.add('hidden');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+
+        try {
+          const formData = new FormData(contactForm);
+          const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+          const result = await response.json();
+          if (response.ok && result.success) {
+            successBox.textContent = result.message || '✓ Mensaje enviado con éxito. ¡Te contactaremos pronto!';
+            successBox.classList.remove('hidden');
+            contactForm.reset();
+          } else {
+            errorBox.textContent = result.message || 'Hubo un error al enviar el formulario. Intenta nuevamente.';
+            errorBox.classList.remove('hidden');
+          }
+        } catch (err) {
+          errorBox.textContent = 'No se pudo conectar con el servidor. Puedes escribirnos a contacto@braintech.lat o por WhatsApp.';
+          errorBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
